@@ -1,0 +1,1499 @@
+{
+ "intro": [
+  "האם להציג מרכזי שירות קרובים למיקום שלי?"
+ ],
+ "regions": [
+  [
+   "",
+   "בחר אזור"
+  ],
+  [
+   "dan",
+   "גוש דן"
+  ],
+  [
+   "south",
+   "דרום"
+  ],
+  [
+   "jerusalem",
+   "ירושלים"
+  ],
+  [
+   "north",
+   "צפון"
+  ],
+  [
+   "shfela",
+   "שפלה"
+  ],
+  [
+   "sharon",
+   "השרון"
+  ]
+ ],
+ "types": [
+  [
+   "",
+   "בחר סוג רכב"
+  ],
+  [
+   "פרטי",
+   "פרטי"
+  ],
+  [
+   "אופנוע",
+   "אופנוע"
+  ],
+  [
+   "אוטובוס",
+   "אוטובוס"
+  ],
+  [
+   "משאית",
+   "משאית"
+  ],
+  [
+   "צ.מ.ה",
+   "צ.מ.ה"
+  ],
+  [
+   "מסחרי עד 4 טון",
+   "מסחרי עד 4 טון"
+  ],
+  [
+   "נגרר",
+   "נגרר"
+  ],
+  [
+   "רכבים כבדים *בתיאום מראש",
+   "רכבים כבדים *בתיאום מראש"
+  ]
+ ],
+ "svc": [
+  [
+   "",
+   "נ.צ.ר/iCARE"
+  ],
+  [
+   "נ.צ.ר",
+   "נ.צ.ר"
+  ],
+  [
+   "iCare",
+   "iCare"
+  ]
+ ],
+ "centers": [
+  {
+   "name": "א. רונגד רכב בע\"מ",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "בן צבי יצחק 36 ראשון לציון",
+   "region": "dan",
+   "phoneText": "03-9615913",
+   "tels": [
+    [
+     "tel:03-9615913",
+     "03-9615913"
+    ]
+   ],
+   "services": [],
+   "google": "https://www.google.com/maps?q=31.988592,%2034.792147",
+   "waze": "https://www.waze.com/live-map/directions?navigate=yes&to=ll.31.988592%2C34.792147",
+   "navLinks": [
+    "https://www.waze.com/live-map/directions?navigate=yes&to=ll.31.988592%2C34.792147",
+    "https://www.google.com/maps?q=31.988592,%2034.792147"
+   ],
+   "lat": 31.988592,
+   "lng": 34.792147
+  },
+  {
+   "name": "אביזרי רכב יוסי",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר",
+    "רכבים כבדים *בתיאום מראש"
+   ],
+   "address": "החרושת 15 רעננה",
+   "region": "sharon",
+   "phoneText": "09-7414515",
+   "tels": [
+    [
+     "tel:09-7414515",
+     "09-7414515"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.194728,%2034.880091",
+   "waze": "https://www.waze.com/live-map/directions?navigate=yes&to=ll.32.194728%2C34.880091",
+   "navLinks": [
+    "https://www.waze.com/live-map/directions?navigate=yes&to=ll.32.194728%2C34.880091",
+    "https://www.google.com/maps?q=32.194728,%2034.880091"
+   ],
+   "lat": 32.194728,
+   "lng": 34.880091
+  },
+  {
+   "name": "אוטו סטרט אילת בע\"מ",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "המוצר 1 אילת",
+   "region": "south",
+   "phoneText": "08-6378278",
+   "tels": [
+    [
+     "tel:08-6378278",
+     "08-6378278"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=29.563775661367092,%2034.95803004757998",
+   "waze": "https://www.waze.com/live-map/directions?navigate=yes&to=ll.29.56377566%2C34.95803005",
+   "navLinks": [
+    "https://www.waze.com/live-map/directions?navigate=yes&to=ll.29.56377566%2C34.95803005",
+    "https://www.google.com/maps?q=29.563775661367092,%2034.95803004757998"
+   ],
+   "lat": 29.563775661367092,
+   "lng": 34.95803004757998
+  },
+  {
+   "name": "אוטו סטריאו מערכות מיגון בע\"מ",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "דרך דוד בנבנישתי, ירושלים",
+   "region": "jerusalem",
+   "phoneText": "מס' טלפון: 026417717 ווטסאפ: 0545277644",
+   "tels": [
+    [
+     "tel:026417717",
+     "מס' טלפון: 026417717"
+    ],
+    [
+     "tel:0545277644",
+     "ווטסאפ: 0545277644"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps/place/%D7%90%D7%95%D7%98%D7%95+%D7%A1%D7%98%D7%A8%D7%99%D7%90%D7%95+-+%D7%9E%D7%A8%D7%9B%D7%96+%D7%94%D7%AA%D7%A7%D7%A0%D7%95%D7%AA%E2%80%AD/@31.7503044,35.1988487,17z/data=!3m1!4b1!4m6!3m5!1s0x1502d779478975a5:0xd4a2011cb9dd162e!8m2!3d31.7502999!4d35.1962738!16s%2Fg%2F11zjh1_lmz?coh=277534&entry=tt",
+   "waze": "https://ul.waze.com/ul?venue_id=23068990.230689895.2115477&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+   "navLinks": [
+    "https://ul.waze.com/ul?venue_id=23068990.230689895.2115477&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+    "https://www.google.com/maps/place/%D7%90%D7%95%D7%98%D7%95+%D7%A1%D7%98%D7%A8%D7%99%D7%90%D7%95+-+%D7%9E%D7%A8%D7%9B%D7%96+%D7%94%D7%AA%D7%A7%D7%A0%D7%95%D7%AA%E2%80%AD/@31.7503044,35.1988487,17z/data=!3m1!4b1!4m6!3m5!1s0x1502d779478975a5:0xd4a2011cb9dd162e!8m2!3d31.7502999!4d35.1962738!16s%2Fg%2F11zjh1_lmz?coh=277534&entry=tt"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "אוטו סטריאו",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "גולומב 34 (תחנת דלק פז, רמת דניה) ירושלים",
+   "region": "jerusalem",
+   "phoneText": "מס' טלפון: 026417717 מס' פקס: 026426003 ווטסאפ: 0545277644",
+   "tels": [
+    [
+     "tel:026417717",
+     "מס' טלפון: 026417717"
+    ],
+    [
+     "tel:026426003",
+     "מס' פקס: 026426003"
+    ],
+    [
+     "tel:0545277644",
+     "ווטסאפ: 0545277644"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=31.758436,%2035.181607",
+   "waze": "https://www.waze.com/live-map/directions?navigate=yes&to=ll.31.758436%2C35.181607",
+   "navLinks": [
+    "https://www.waze.com/live-map/directions?navigate=yes&to=ll.31.758436%2C35.181607",
+    "https://www.google.com/maps?q=31.758436,%2035.181607"
+   ],
+   "lat": 31.758436,
+   "lng": 35.181607
+  },
+  {
+   "name": "אוטו קלאס מוטורס ש.ר בע\"מ",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "המיסב 5 יבנה",
+   "region": "shfela",
+   "phoneText": "08-9421092",
+   "tels": [
+    [
+     "tel:08-9421092",
+     "08-9421092"
+    ]
+   ],
+   "services": [],
+   "google": "https://www.google.com/maps?q=31.864321,%2034.742423",
+   "waze": "https://www.waze.com/live-map/directions?navigate=yes&to=ll.31.864321%2C34.742423",
+   "navLinks": [
+    "https://www.waze.com/live-map/directions?navigate=yes&to=ll.31.864321%2C34.742423",
+    "https://www.google.com/maps?q=31.864321,%2034.742423"
+   ],
+   "lat": 31.864321,
+   "lng": 34.742423
+  },
+  {
+   "name": "אור עד קור",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "גלגלי הפלדה 5 הרצליה",
+   "region": "sharon",
+   "phoneText": "09-9584088",
+   "tels": [
+    [
+     "tel:09-9584088",
+     "09-9584088"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=%2032.163101,%2034.807951",
+   "waze": "https://waze.com/ul?ll=%2032.163101,%2034.807951&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=%2032.163101,%2034.807951&navigate=yes",
+    "https://www.google.com/maps?q=%2032.163101,%2034.807951"
+   ],
+   "lat": 32.163101,
+   "lng": 34.807951
+  },
+  {
+   "name": "אלירן מערכות",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "רמב\"ם סנטר - טבריה",
+   "region": "north",
+   "phoneText": "04-6725880",
+   "tels": [
+    [
+     "tel:04-6725880",
+     "04-6725880"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://maps.app.goo.gl/hoY1hs7TLhrQbABMA",
+   "waze": "https://ul.waze.com/ul?ll=32.78983605%2C35.53581476&navigate=yes&zoom=17&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+   "navLinks": [
+    "https://ul.waze.com/ul?ll=32.78983605%2C35.53581476&navigate=yes&zoom=17&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+    "https://maps.app.goo.gl/hoY1hs7TLhrQbABMA"
+   ],
+   "lat": 32.78983605,
+   "lng": 35.53581476
+  },
+  {
+   "name": "אסף דרכי רדיו חזק - נתניה",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "המלאכה 3 נתניה",
+   "region": "sharon",
+   "phoneText": "09-8851143",
+   "tels": [
+    [
+     "tel:09-8851143",
+     "09-8851143"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.277042,%2034.858340",
+   "waze": "https://waze.com/ul?ll=32.277042,%2034.858340&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.277042,%2034.858340&navigate=yes",
+    "https://www.google.com/maps?q=32.277042,%2034.858340"
+   ],
+   "lat": 32.277042,
+   "lng": 34.85834
+  },
+  {
+   "name": "בית הרכב אמין",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "גולומב אליהו 43 לוד",
+   "region": "shfela",
+   "phoneText": "08-9243274",
+   "tels": [
+    [
+     "tel:08-9243274",
+     "08-9243274"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=31.955319,%2034.896198",
+   "waze": "https://waze.com/ul?ll=31.955319,%2034.896198&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.955319,%2034.896198&navigate=yes",
+    "https://www.google.com/maps?q=31.955319,%2034.896198"
+   ],
+   "lat": 31.955319,
+   "lng": 34.896198
+  },
+  {
+   "name": "בן משה עובדיה",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "קהילת ציון 28 עפולה",
+   "region": "north",
+   "phoneText": "04-6591043",
+   "tels": [
+    [
+     "tel:04-6591043",
+     "04-6591043"
+    ]
+   ],
+   "services": [
+    "iCare"
+   ],
+   "google": "https://maps.app.goo.gl/fM1PZXtCtSP3L4h26?g_st=am  ",
+   "waze": "https://ul.waze.com/ul?place=ChIJV3GiMNxTHBURr35q4YdlTjU&ll=32.60554640%2C35.29735320&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+   "navLinks": [
+    "https://ul.waze.com/ul?place=ChIJV3GiMNxTHBURr35q4YdlTjU&ll=32.60554640%2C35.29735320&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+    "https://maps.app.goo.gl/fM1PZXtCtSP3L4h26?g_st=am"
+   ],
+   "lat": 32.6055464,
+   "lng": 35.2973532
+  },
+  {
+   "name": "ג'קיו תקשורת",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "גלגל 23 רחובות",
+   "region": "shfela",
+   "phoneText": "08-9363774",
+   "tels": [
+    [
+     "tel:08-9363774",
+     "08-9363774"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=31.888256,%2034.781557",
+   "waze": "https://waze.com/ul?ll=31.888256,%2034.781557&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.888256,%2034.781557&navigate=yes",
+    "https://www.google.com/maps?q=31.888256,%2034.781557"
+   ],
+   "lat": 31.888256,
+   "lng": 34.781557
+  },
+  {
+   "name": "גלרון אלקטרוניקה באר שבע",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "אליהו נאוי 34 באר שבע",
+   "region": "south",
+   "phoneText": "08-6230414",
+   "tels": [
+    [
+     "tel:08-6230414",
+     "08-6230414"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps/place/%D7%90%D7%9C%D7%99%D7%94%D7%95+%D7%A0%D7%90%D7%95%D7%99+34,+%D7%91%D7%90%D7%A8+%D7%A9%D7%91%D7%A2,+84244%E2%80%AD/@31.2469822,34.818109,17z/data=!3m1!4b1!4m6!3m5!1s0x1502664cf87b1267:0xa1e11262e6c119d!8m2!3d31.2469776!4d34.8155341!16s%2Fg%2F11pw3gx1_0?entry=ttu&g_ep=EgoyMDI1MDkxNC4wIKXMDSoASAFQAw%3D%3D",
+   "waze": "https://ul.waze.com/ul?ll=31.24637900%2C34.81559873&navigate=yes&zoom=17&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+   "navLinks": [
+    "https://ul.waze.com/ul?ll=31.24637900%2C34.81559873&navigate=yes&zoom=17&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+    "https://www.google.com/maps/place/%D7%90%D7%9C%D7%99%D7%94%D7%95+%D7%A0%D7%90%D7%95%D7%99+34,+%D7%91%D7%90%D7%A8+%D7%A9%D7%91%D7%A2,+84244%E2%80%AD/@31.2469822,34.818109,17z/data=!3m1!4b1!4m6!3m5!1s0x1502664cf87b1267:0xa1e11262e6c119d!8m2!3d31.2469776!4d34.8155341!16s%2Fg%2F11pw3gx1_0?entry=ttu&g_ep=EgoyMDI1MDkxNC4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "lat": 31.246379,
+   "lng": 34.81559873
+  },
+  {
+   "name": "גרנד פרי",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "מרכז נעמן כביש עכו עכו",
+   "region": "north",
+   "phoneText": "04-8773887",
+   "tels": [
+    [
+     "tel:04-8773887",
+     "04-8773887"
+    ]
+   ],
+   "services": [
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.877086,%2035.095866",
+   "waze": "https://waze.com/ul?ll=32.877086,%2035.095866&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.877086,%2035.095866&navigate=yes",
+    "https://www.google.com/maps?q=32.877086,%2035.095866"
+   ],
+   "lat": 32.877086,
+   "lng": 35.095866
+  },
+  {
+   "name": "ד.ד. התקנות",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "משאית"
+   ],
+   "address": "כסלו 6 קרית גת",
+   "region": "south",
+   "phoneText": "058-7688558",
+   "tels": [
+    [
+     "tel:058-7688558",
+     "058-7688558"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps/place/%D7%9B%D7%A1%D7%9C%D7%95+6,+%D7%A7%D7%A8%D7%99%D7%AA+%D7%92%D7%AA%E2%80%AD/@31.603595,34.7835956,17z/data=!3m1!4b1!4m6!3m5!1s0x150293da49dc99b9:0x799a786ab8473902!8m2!3d31.6035905!4d34.7810207!16s%2Fg%2F11c86s7_wb?coh=277534&entry=tt",
+   "waze": "https://ul.waze.com/ul?place=ChIJuZncSdqTAhURAjlHuGp4mnk&ll=31.60359050%2C34.78102070&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+   "navLinks": [
+    "https://ul.waze.com/ul?place=ChIJuZncSdqTAhURAjlHuGp4mnk&ll=31.60359050%2C34.78102070&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+    "https://www.google.com/maps/place/%D7%9B%D7%A1%D7%9C%D7%95+6,+%D7%A7%D7%A8%D7%99%D7%AA+%D7%92%D7%AA%E2%80%AD/@31.603595,34.7835956,17z/data=!3m1!4b1!4m6!3m5!1s0x150293da49dc99b9:0x799a786ab8473902!8m2!3d31.6035905!4d34.7810207!16s%2Fg%2F11c86s7_wb?coh=277534&entry=tt"
+   ],
+   "lat": 31.6035905,
+   "lng": 34.7810207
+  },
+  {
+   "name": "דוידוב ודניאל התקנות מערכות יוקרה בע\"מ",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "האצל 23 ראשון לציון",
+   "region": "dan",
+   "phoneText": "03-9474353",
+   "tels": [
+    [
+     "tel:03-9474353",
+     "03-9474353"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=31.989661,%2034.764077",
+   "waze": "https://waze.com/ul?ll=31.989661,%2034.764077&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.989661,%2034.764077&navigate=yes",
+    "https://www.google.com/maps?q=31.989661,%2034.764077"
+   ],
+   "lat": 31.989661,
+   "lng": 34.764077
+  },
+  {
+   "name": "דולפין סאונד",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית"
+   ],
+   "address": "משה שרת 10 ראשון לציון",
+   "region": "dan",
+   "phoneText": "03-9617786",
+   "tels": [
+    [
+     "tel:03-9617786",
+     "03-9617786"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=31.99471,%2034.75168",
+   "waze": "https://waze.com/ul?ll=31.99471,%2034.75168&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.99471,%2034.75168&navigate=yes",
+    "https://www.google.com/maps?q=31.99471,%2034.75168"
+   ],
+   "lat": 31.99471,
+   "lng": 34.75168
+  },
+  {
+   "name": "ח.נ.חשמלאות רכב בע\"מ (חאלד ניגם) - נצרת",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "א.ת. ציפורי - דרך שפרעם נצרת",
+   "region": "north",
+   "phoneText": "04-6561578",
+   "tels": [
+    [
+     "tel:04-6561578",
+     "04-6561578"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.723965,%2035.288985",
+   "waze": "https://waze.com/ul?ll=32.723965,%2035.288985&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.723965,%2035.288985&navigate=yes",
+    "https://www.google.com/maps?q=32.723965,%2035.288985"
+   ],
+   "lat": 32.723965,
+   "lng": 35.288985
+  },
+  {
+   "name": "חשמל גלים אשדוד",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "תחנת דלק ניר גלים אשדוד",
+   "region": "south",
+   "phoneText": "08-8521702",
+   "tels": [
+    [
+     "tel:08-8521702",
+     "08-8521702"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=31.827278,%2034.674823",
+   "waze": "https://waze.com/ul?ll=31.827278,%2034.674823&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.827278,%2034.674823&navigate=yes",
+    "https://www.google.com/maps?q=31.827278,%2034.674823"
+   ],
+   "lat": 31.827278,
+   "lng": 34.674823
+  },
+  {
+   "name": "טורבו הדר",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "חיל השריון 86 תל אביב - יפו",
+   "region": "dan",
+   "phoneText": "03-6882279",
+   "tels": [
+    [
+     "tel:03-6882279",
+     "03-6882279"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.051738,%2034.783518",
+   "waze": "https://waze.com/ul?ll=32.051738,%2034.783518&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.051738,%2034.783518&navigate=yes",
+    "https://www.google.com/maps?q=32.051738,%2034.783518"
+   ],
+   "lat": 32.051738,
+   "lng": 34.783518
+  },
+  {
+   "name": "יוסף אביזרי רכב (דלית אל כרמל)",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "דאלית אל כרמל",
+   "region": "north",
+   "phoneText": "04-8396485",
+   "tels": [
+    [
+     "tel:04-8396485",
+     "04-8396485"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.683453,%2035.066128",
+   "waze": "https://waze.com/ul?ll=32.683453,%2035.066128&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.683453,%2035.066128&navigate=yes",
+    "https://www.google.com/maps?q=32.683453,%2035.066128"
+   ],
+   "lat": 32.683453,
+   "lng": 35.066128
+  },
+  {
+   "name": "כלל מערכות לרכב",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "דרך שלמה 17 תל אביב",
+   "region": "dan",
+   "phoneText": "03-5181189",
+   "tels": [
+    [
+     "tel:03-5181189",
+     "03-5181189"
+    ]
+   ],
+   "services": [],
+   "google": "https://www.google.com/maps?q=32.05482655,34.76241589",
+   "waze": "https://waze.com/ul?ll=32.05482655,34.76241589&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.05482655,34.76241589&navigate=yes",
+    "https://www.google.com/maps?q=32.05482655,34.76241589"
+   ],
+   "lat": 32.05482655,
+   "lng": 34.76241589
+  },
+  {
+   "name": "לה קאר י.ש בע\"מ",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "דרך המכבים 24 ראשון לציון",
+   "region": "dan",
+   "phoneText": "03-9568489",
+   "tels": [
+    [
+     "tel:03-9568489",
+     "03-9568489"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=31.97747506,34.80831385",
+   "waze": "https://waze.com/ul?ll=31.97747506,34.80831385&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.97747506,34.80831385&navigate=yes",
+    "https://www.google.com/maps?q=31.97747506,34.80831385"
+   ],
+   "lat": 31.97747506,
+   "lng": 34.80831385
+  },
+  {
+   "name": "מ.ד. התקנות",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "יצחק נפחא 14 באר שבע",
+   "region": "south",
+   "phoneText": "טלפון: 08-9711041 ווטסאפ: 052-6952297",
+   "tels": [
+    [
+     "tel:08-9711041",
+     "טלפון: 08-9711041"
+    ],
+    [
+     "tel:052-6952297",
+     "ווטסאפ: 052-6952297"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=31.251723,%2034.812439",
+   "waze": "https://waze.com/ul?ll=31.251723,%2034.812439&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.251723,%2034.812439&navigate=yes",
+    "https://www.google.com/maps?q=31.251723,%2034.812439"
+   ],
+   "lat": 31.251723,
+   "lng": 34.812439
+  },
+  {
+   "name": "מור קאר אביזרי יוקרה",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "הסדן 13 הוד השרון",
+   "region": "sharon",
+   "phoneText": "09-7455608",
+   "tels": [
+    [
+     "tel:09-7455608",
+     "09-7455608"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.155005,%2034.921449",
+   "waze": "https://waze.com/ul?ll=32.155005,%2034.921449&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.155005,%2034.921449&navigate=yes",
+    "https://www.google.com/maps?q=32.155005,%2034.921449"
+   ],
+   "lat": 32.155005,
+   "lng": 34.921449
+  },
+  {
+   "name": "נירו סאונד",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "החרש 17 חדרה",
+   "region": "north",
+   "phoneText": "04-6345765",
+   "tels": [
+    [
+     "tel:04-6345765",
+     "04-6345765"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.448344,%2034.912384",
+   "waze": "https://waze.com/ul?ll=32.448344,%2034.912384&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.448344,%2034.912384&navigate=yes",
+    "https://www.google.com/maps?q=32.448344,%2034.912384"
+   ],
+   "lat": 32.448344,
+   "lng": 34.912384
+  },
+  {
+   "name": "נירוז מערכות מיגון ושמע לרכב",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "וואדי אלחרובה באקה אל-גרביה",
+   "region": "north",
+   "phoneText": "04-6385505",
+   "tels": [
+    [
+     "tel:04-6385505",
+     "04-6385505"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.430303,%2035.031808",
+   "waze": "https://waze.com/ul?ll=32.430303,%2035.031808&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.430303,%2035.031808&navigate=yes",
+    "https://www.google.com/maps?q=32.430303,%2035.031808"
+   ],
+   "lat": 32.430303,
+   "lng": 35.031808
+  },
+  {
+   "name": "סאן דיפנדר",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "האורג 3 כרמיאל",
+   "region": "north",
+   "phoneText": "04-9989372",
+   "tels": [
+    [
+     "tel:04-9989372",
+     "04-9989372"
+    ]
+   ],
+   "services": [],
+   "google": "https://www.google.com/maps?q=32.92087151824958,%2035.3096841388376",
+   "waze": "https://waze.com/ul?ll=32.92087151824958,%2035.3096841388376&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.92087151824958,%2035.3096841388376&navigate=yes",
+    "https://www.google.com/maps?q=32.92087151824958,%2035.3096841388376"
+   ],
+   "lat": 32.92087151824958,
+   "lng": 35.3096841388376
+  },
+  {
+   "name": "סיגרון רפי - נתיבות",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "ד\"ר יוסף סמילו 203 נתיבות",
+   "region": "south",
+   "phoneText": "08-9930524",
+   "tels": [
+    [
+     "tel:08-9930524",
+     "08-9930524"
+    ]
+   ],
+   "services": [
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=31.418034,%2034.602706",
+   "waze": "https://waze.com/ul?ll=31.418034,%2034.602706&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.418034,%2034.602706&navigate=yes",
+    "https://www.google.com/maps?q=31.418034,%2034.602706"
+   ],
+   "lat": 31.418034,
+   "lng": 34.602706
+  },
+  {
+   "name": "עמית חנן מערכות רכב בע\"מ - רמת השרון",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "חרש 6 רמת השרון",
+   "region": "sharon",
+   "phoneText": "03-5544010",
+   "tels": [
+    [
+     "tel:03-5544010",
+     "03-5544010"
+    ]
+   ],
+   "services": [],
+   "google": "https://www.google.com/maps?q=32.136834,%2034.844241",
+   "waze": "https://waze.com/ul?ll=32.136834,%2034.844241&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.136834,%2034.844241&navigate=yes",
+    "https://www.google.com/maps?q=32.136834,%2034.844241"
+   ],
+   "lat": 32.136834,
+   "lng": 34.844241
+  },
+  {
+   "name": "פאר הרכב",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "הפלד 6 חולון",
+   "region": "dan",
+   "phoneText": "03-5597101",
+   "tels": [
+    [
+     "tel:03-5597101",
+     "03-5597101"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.024618,%2034.794791",
+   "waze": "https://waze.com/ul?ll=32.024618,%2034.794791&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.024618,%2034.794791&navigate=yes",
+    "https://www.google.com/maps?q=32.024618,%2034.794791"
+   ],
+   "lat": 32.024618,
+   "lng": 34.794791
+  },
+  {
+   "name": "פלא - קום התקנות בע\"מ - ת\"א",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "בן שמן 6 תל אביב - יפו",
+   "region": "dan",
+   "phoneText": "03-6090990",
+   "tels": [
+    [
+     "tel:03-6090990",
+     "03-6090990"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.075240,%2034.794403",
+   "waze": "https://waze.com/ul?ll=32.075240,%2034.794403&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.075240,%2034.794403&navigate=yes",
+    "https://www.google.com/maps?q=32.075240,%2034.794403"
+   ],
+   "lat": 32.07524,
+   "lng": 34.794403
+  },
+  {
+   "name": "פרוטר אוטו אלקטרו",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "אדיסון 19 חיפה",
+   "region": "north",
+   "phoneText": "04-8417090",
+   "tels": [
+    [
+     "tel:04-8417090",
+     "04-8417090"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.80123582810025,%2035.05005870979911",
+   "waze": "https://waze.com/ul?ll=32.80123582810025,%2035.05005870979911&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.80123582810025,%2035.05005870979911&navigate=yes",
+    "https://www.google.com/maps?q=32.80123582810025,%2035.05005870979911"
+   ],
+   "lat": 32.80123582810025,
+   "lng": 35.05005870979911
+  },
+  {
+   "name": "צור ציון חשמלאות רכב",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "החרושת 8 כפר סבא",
+   "region": "sharon",
+   "phoneText": "09-7665838",
+   "tels": [
+    [
+     "tel:09-7665838",
+     "09-7665838"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.176651,%2034.928230",
+   "waze": "https://waze.com/ul?ll=32.176651,%2034.928230&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.176651,%2034.928230&navigate=yes",
+    "https://www.google.com/maps?q=32.176651,%2034.928230"
+   ],
+   "lat": 32.176651,
+   "lng": 34.92823
+  },
+  {
+   "name": "צלילי מאיר - רשת איתוראן המרכז לרכב - נהריה",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "הרצל 73 נהרייה",
+   "region": "north",
+   "phoneText": "04-9921648",
+   "tels": [
+    [
+     "tel:04-9921648",
+     "04-9921648"
+    ]
+   ],
+   "services": [
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=33.005995,%2035.096180",
+   "waze": "https://waze.com/ul?ll=33.005995,%2035.096180&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=33.005995,%2035.096180&navigate=yes",
+    "https://www.google.com/maps?q=33.005995,%2035.096180"
+   ],
+   "lat": 33.005995,
+   "lng": 35.09618
+  },
+  {
+   "name": "קאר סנטר ק\"ש",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "אזה\"ת דרומי קרית שמונה",
+   "region": "north",
+   "phoneText": "04-6997577",
+   "tels": [
+    [
+     "tel:04-6997577",
+     "04-6997577"
+    ]
+   ],
+   "services": [],
+   "google": "https://www.google.com/maps?q=33.196856,%2035.573457",
+   "waze": "https://waze.com/ul?ll=33.196856,%2035.573457&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=33.196856,%2035.573457&navigate=yes",
+    "https://www.google.com/maps?q=33.196856,%2035.573457"
+   ],
+   "lat": 33.196856,
+   "lng": 35.573457
+  },
+  {
+   "name": "קלאב קאר",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "שדרות מנחם בגין 3 בית שאן",
+   "region": "north",
+   "phoneText": "04-6060960",
+   "tels": [
+    [
+     "tel:04-6060960",
+     "04-6060960"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=32.498501,%2035.504219",
+   "waze": "https://waze.com/ul?ll=32.498501,%2035.504219&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.498501,%2035.504219&navigate=yes",
+    "https://www.google.com/maps?q=32.498501,%2035.504219"
+   ],
+   "lat": 32.498501,
+   "lng": 35.504219
+  },
+  {
+   "name": "קרן אור בלמ\"ס",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "האשלגן 29 קרית גת",
+   "region": "south",
+   "phoneText": "08-6811027",
+   "tels": [
+    [
+     "tel:08-6811027",
+     "08-6811027"
+    ]
+   ],
+   "services": [
+    "iCare"
+   ],
+   "google": "https://www.google.com/maps?q=31.590188,%2034.781490",
+   "waze": "https://waze.com/ul?ll=31.590188,%2034.781490&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=31.590188,%2034.781490&navigate=yes",
+    "https://www.google.com/maps?q=31.590188,%2034.781490"
+   ],
+   "lat": 31.590188,
+   "lng": 34.78149
+  },
+  {
+   "name": "ראשד פון",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "כפר ריינה נצרת",
+   "region": "north",
+   "phoneText": "04-6563467",
+   "tels": [
+    [
+     "tel:04-6563467",
+     "04-6563467"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=%2032.719076,%2035.312441",
+   "waze": "https://waze.com/ul?ll=%2032.719076,%2035.312441&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=%2032.719076,%2035.312441&navigate=yes",
+    "https://www.google.com/maps?q=%2032.719076,%2035.312441"
+   ],
+   "lat": 32.719076,
+   "lng": 35.312441
+  },
+  {
+   "name": "רדיו אחים סופר פתח תקוה",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "בלטימור 3 פתח תקווה",
+   "region": "dan",
+   "phoneText": "שעות קבלת קהל להתקנות UBI: 8:00-15:30. יש לתאם תור מראש: 03-9049569",
+   "tels": [
+    [
+     "tel:03-9049569",
+     "03-9049569"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://www.google.com/maps?q=32.09621522128471,%2034.866267725363734",
+   "waze": "https://waze.com/ul?ll=32.09621522128471,%2034.866267725363734&navigate=yes",
+   "navLinks": [
+    "https://waze.com/ul?ll=32.09621522128471,%2034.866267725363734&navigate=yes",
+    "https://www.google.com/maps?q=32.09621522128471,%2034.866267725363734"
+   ],
+   "lat": 32.09621522128471,
+   "lng": 34.866267725363734
+  },
+  {
+   "name": "רדיו האחים שהרבני",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "רבינזון יחזקאל 3 פתח תקווה",
+   "region": "dan",
+   "phoneText": "03-9316872",
+   "tels": [
+    [
+     "tel:03-9316872",
+     "03-9316872"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "",
+   "waze": "https://waze.com/ul/hsv8suzuf8",
+   "navLinks": [
+    "https://waze.com/ul/hsv8suzuf8"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "ש.נ. חיפה רדיו",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "שיבת ציון 13 חיפה",
+   "region": "dan",
+   "phoneText": "04-8677878",
+   "tels": [
+    [
+     "tel:04-8677878",
+     "04-8677878"
+    ]
+   ],
+   "services": [],
+   "google": "https://maps.app.goo.gl/vdauMwTCt9Bgze4W9",
+   "waze": "https://ul.waze.com/ul?venue_id=22937928.229379282.79247&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+   "navLinks": [
+    "https://ul.waze.com/ul?venue_id=22937928.229379282.79247&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+    "https://maps.app.goo.gl/vdauMwTCt9Bgze4W9"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "רדיו ענתר",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "בית רימון, תחנת דלק סונול המשתלה",
+   "region": "dan",
+   "phoneText": "04-6517486",
+   "tels": [
+    [
+     "tel:04-6517486",
+     "04-6517486"
+    ]
+   ],
+   "services": [
+    "iCare"
+   ],
+   "google": "https://maps.app.goo.gl/XLWibrmrjUjuSG8j7",
+   "waze": "",
+   "navLinks": [
+    "https://maps.app.goo.gl/XLWibrmrjUjuSG8j7"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "רדיו סטיישן",
+   "types": [
+    "פרטי",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "העבודה 16 אשדוד",
+   "region": "south",
+   "phoneText": "088568363",
+   "tels": [
+    [
+     "tel:088568363",
+     "088568363"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://maps.app.goo.gl/8mc1xDgWMbiJ3uXE7",
+   "waze": "",
+   "navLinks": [
+    "https://maps.app.goo.gl/8mc1xDgWMbiJ3uXE7"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "רוניברסל",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "צה\"ל 40, בנין טויוטה, אשקלון",
+   "region": "south",
+   "phoneText": "086751383",
+   "tels": [
+    [
+     "tel:086751383",
+     "086751383"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://maps.app.goo.gl/ypSUC5rrNVzjhMNy9",
+   "waze": "",
+   "navLinks": [
+    "https://maps.app.goo.gl/ypSUC5rrNVzjhMNy9"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "רדיו צליל",
+   "types": [
+    "פרטי",
+    "אופנוע",
+    "אוטובוס",
+    "משאית",
+    "מסחרי עד 4 טון"
+   ],
+   "address": "יוסף וייץ 1 ירושלים",
+   "region": "jerusalem",
+   "phoneText": "02-6513777",
+   "tels": [
+    [
+     "tel:02-6513777",
+     "02-6513777"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר"
+   ],
+   "google": "https://maps.app.goo.gl/WYyWzouKmj1RsA3Z7",
+   "waze": "",
+   "navLinks": [
+    "https://maps.app.goo.gl/WYyWzouKmj1RsA3Z7"
+   ],
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "רדיו הרכבים",
+   "types": [
+    "פרטי",
+    "אוטובוס",
+    "משאית",
+    "צ.מ.ה",
+    "מסחרי עד 4 טון",
+    "נגרר"
+   ],
+   "address": "הרכבים 9 ירושלים",
+   "region": "jerusalem",
+   "phoneText": "02-6783895",
+   "tels": [
+    [
+     "tel:02-6783895",
+     "02-6783895"
+    ]
+   ],
+   "services": [
+    "נ.צ.ר",
+    "iCare"
+   ],
+   "google": "https://maps.app.goo.gl/4ohk2WtAmTSBKnCh7",
+   "waze": "",
+   "navLinks": [
+    "https://maps.app.goo.gl/4ohk2WtAmTSBKnCh7"
+   ],
+   "lat": null,
+   "lng": null
+  }
+ ]
+}

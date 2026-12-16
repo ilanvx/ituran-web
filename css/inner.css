@@ -1,0 +1,23 @@
+/* Inner pages: breadcrumbs, page header, contact card */
+.crumbs{padding:20px 0 0}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--ink-2)}
+.crumbs li{display:flex;align-items:center;gap:6px}
+.crumbs li+li::before{content:"";width:6px;height:6px;border-left:1.5px solid var(--line-2,#9aa6b8);border-bottom:1.5px solid var(--line-2,#9aa6b8);transform:rotate(45deg);margin-inline-end:2px}
+.crumbs a{color:var(--accent);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{color:var(--ink)}
+
+.page-head{padding:24px 0 40px}
+.page-head .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.page-head .lead{margin-top:16px;max-width:60ch}
+.contact-card{background:var(--sky);border:1px solid var(--edge);border-radius:var(--r);padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.contact-card .row{display:flex;gap:14px;align-items:flex-start}
+.contact-card .badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+.contact-card .badge .ph{font-size:22px}
+.contact-card .k{font-size:15px;color:var(--ink-2)}
+.contact-card .v{font:500 24px/1.2 var(--font);color:var(--navy);text-decoration:none}
+.contact-card .v:hover{color:var(--accent)}
+.contact-card .note{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);padding-top:14px;border-top:1px solid var(--edge)}
+.contact-card .note .ph{color:var(--accent);font-size:20px;margin-top:1px}
+@media (max-width:900px){.page-head .grid{grid-template-columns:1fr;gap:24px}}
+

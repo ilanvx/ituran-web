@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>איתוראן איתור ושליטה בע״מ | מערכת איתוראן לרכב</title>
+<meta name="description" content="איתוראן מעניקה שירותי איתור ומיגון מתקדמים לרכב ולנהג: סיכול גניבות, איתור כלי רכב, סחורות וציוד, ושירותי מידע, ניווט ועזרה בדרך. מאז 1995.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#00306b;--navy-deep:#001b3d;--navy-ink:#ffffff;
+  --dot:#00a8e1;--green:#7ac92a;
+  --ink:#0b1426;--ink-2:#4a5568;--ink-on-navy:#c9d6ea;
+  --bg:#ffffff;--bg-2:#f3f5f8;--line:#e2e7ee;--line-2:#9aa6b8;
+  --plate:#ffcc00;--plate-ink:#0b1426;
+  --font-head:Rubik,"Noto Sans Hebrew",Arial,sans-serif;
+  --font-text:"Noto Sans Hebrew",Arial,sans-serif;
+  --r:10px;--r-sm:6px;
+  --max:1320px;--gut:40px;
+  --ease:cubic-bezier(.25,1,.5,1);
+}
+@media (max-width:760px){:root{--gut:20px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-text);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px}
+.on-navy :focus-visible,.hero :focus-visible,.util :focus-visible{outline-color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-80px;inset-inline-start:16px;z-index:100;background:var(--navy);color:#fff;padding:12px 18px;border-radius:var(--r-sm);text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+
+/* type */
+.h1{font:700 clamp(40px,5vw,68px)/1.04 var(--font-head);letter-spacing:-.015em;text-wrap:balance}
+.h2{font:700 clamp(32px,3.6vw,52px)/1.08 var(--font-head);letter-spacing:-.01em;text-wrap:balance}
+.h3{font:600 clamp(24px,2.2vw,32px)/1.15 var(--font-head);text-wrap:balance}
+.h4{font:600 20px/1.3 var(--font-head)}
+.lead{font:400 clamp(18px,1.5vw,21px)/1.55 var(--font-text);color:var(--ink-2);max-width:46ch;text-wrap:pretty}
+.on-navy .lead,.hero .lead{color:var(--ink-on-navy)}
+.small{font-size:14px;line-height:1.5}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:var(--r-sm);border:2px solid transparent;font:600 17px/1 var(--font-head);text-decoration:none;cursor:pointer;transition:background-color 120ms var(--ease),border-color 120ms var(--ease),color 120ms var(--ease)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-deep)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.on-navy .btn-primary,.hero .btn-primary{background:#fff;color:var(--navy)}
+.on-navy .btn-primary:hover,.hero .btn-primary:hover{background:#e6edf7}
+.on-navy .btn-ghost,.hero .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.on-navy .btn-ghost:hover,.hero .btn-ghost:hover{border-color:#fff}
+.link{font:600 17px/1.4 var(--font-head);color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.link::after{content:"";width:7px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform 120ms var(--ease)}
+.link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.on-navy .link{color:#fff}
+
+/* plate: *325 */
+.plate{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 30px;background:var(--plate);color:var(--plate-ink);border:2px solid var(--plate-ink);border-radius:var(--r-sm);text-decoration:none;font:700 24px/1 var(--font-head);letter-spacing:.02em;white-space:nowrap}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;border:1.5px solid var(--plate-ink)}
+.plate::before{right:10px}.plate::after{left:10px}
+.plate.lg{height:68px;padding:0 46px;font-size:40px}
+.plate.lg::before,.plate.lg::after{width:7px;height:7px;margin-top:-3.5px}
+.plate.lg::before{right:15px}.plate.lg::after{left:15px}
+
+/* ===== utility bar ===== */
+.util{background:var(--navy-deep);color:#fff;font-size:14px}
+.util .wrap{display:flex;align-items:center;gap:24px;height:40px}
+.util a{color:#fff;text-decoration:none;opacity:.88}
+.util a:hover{opacity:1;text-decoration:underline}
+.util .end{margin-inline-start:auto;display:flex;gap:20px;align-items:center}
+.dd{position:relative}
+.dd>button{background:none;border:0;color:#fff;font:500 14px/1 var(--font-text);display:flex;align-items:center;gap:6px;cursor:pointer;padding:12px 0}
+.dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dd ul{position:absolute;top:100%;inset-inline-start:0;min-width:260px;background:#fff;color:var(--ink);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,27,61,.18);padding:8px;display:none;z-index:60}
+.dd.open ul{display:block}
+.dd ul a{display:block;padding:10px 14px;border-radius:var(--r-sm);color:var(--ink);opacity:1;font-size:15px}
+.dd ul a:hover{background:var(--bg-2);text-decoration:none}
+
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;flex:none}
+.brand svg{height:40px;width:auto}
+.mnav{display:flex;gap:4px;height:100%}
+.mnav>li{display:flex}
+.mnav>li>button{background:none;border:0;border-bottom:2px solid transparent;font:500 16px/1 var(--font-head);color:var(--ink);padding:0 12px;cursor:pointer;height:100%}
+.mnav>li>button:hover,.mnav>li>button[aria-expanded="true"]{border-bottom-color:var(--navy);color:var(--navy)}
+.hdr .tools{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-sm);border:0;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.icon-btn:hover{background:var(--bg-2)}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.burger{display:none}
+/* mega panels */
+.mega{position:absolute;inset-inline:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,27,61,.10);display:none}
+.mega.open{display:block}
+.mega .wrap{display:grid;align-items:start;grid-template-columns:260px 1fr;gap:48px;padding-top:36px;padding-bottom:44px;height:auto}
+.mega .lead-col .h4{margin-bottom:12px}
+.mega .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px}
+.mega h3{font:600 13px/1.4 var(--font-text);color:var(--ink-2);margin:0 0 8px}
+.mega a{display:block;padding:7px 0;text-decoration:none;font:500 16px/1.4 var(--font-text);color:var(--ink)}
+.mega a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+.searchbar{position:absolute;inset-inline:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:20px 0}
+.searchbar.open{display:block}
+.searchbar form{display:flex;gap:12px}
+.searchbar input{flex:1;height:52px;border:2px solid var(--line-2);border-radius:var(--r-sm);padding:0 16px;font:400 18px var(--font-text)}
+.searchbar input:focus{outline:none;border-color:var(--navy)}
+@media (max-width:1100px){
+  .mnav{display:none}.burger{display:inline-flex}
+  .hdr .wa{display:none}
+}
+@media (max-width:760px){.util .hide-m{display:none}.hdr .wrap{height:64px;gap:12px}.brand svg{height:34px}.hdr .plate{display:none}}
+/* mobile drawer */
+.drawer{position:fixed;inset:0;z-index:90;background:#fff;display:none;flex-direction:column;overflow:auto}
+.drawer.open{display:flex}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;padding:12px var(--gut);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.drawer details{border-bottom:1px solid var(--line)}
+.drawer summary{list-style:none;cursor:pointer;padding:18px var(--gut);font:600 20px/1.2 var(--font-head);display:flex;justify-content:space-between}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary::after{content:"+";font-weight:400}
+.drawer details[open] summary::after{content:"−"}
+.drawer details ul{padding:0 var(--gut) 16px}
+.drawer details a{display:block;padding:9px 0;text-decoration:none;font-size:17px}
+.drawer .foot{padding:24px var(--gut);display:flex;flex-direction:column;gap:14px}
+
+/* ===== hero: Ituran's own reel, nothing on top of it ===== */
+.hero{position:relative;background:var(--navy-deep);overflow:hidden;height:min(calc(100vw * 450 / 960),calc(100vh - 116px));min-height:320px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.hero-bg.has-video video{display:block}
+.hero-bg.has-video .frame{display:none}
+.hero-bg .frame{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.hero-bg .frame.on{opacity:1}
+.hero.playing .hero-bg .frame.on{animation:drift 9s linear forwards}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-bg video{pointer-events:none;user-select:none;-webkit-user-select:none}
+.hero-shield{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,0)}
+.hero-logo{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hero-logo svg{width:clamp(240px,36vw,600px);height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.hero .pause{z-index:3;position:absolute;inset-inline-end:24px;bottom:20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.75;transition:opacity 120ms var(--ease)}
+.hero .pause:hover,.hero .pause:focus-visible{opacity:1}
+.hero .pause svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media (max-width:760px){.hero{height:min(72svh,calc(100vw * 536 / 374))}.hero .pause{bottom:14px;inset-inline-end:14px}}
+@media (prefers-reduced-motion:reduce){.hero-bg .frame{transition:none}.hero.playing .hero-bg .frame.on{animation:none}}
+
+/* ===== service strip ===== */
+.service{background:var(--bg-2);padding:72px 0}
+.service .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.svc a{background:#fff;border-radius:var(--r);padding:22px 20px 20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:132px;border:1px solid var(--line);transition:border-color 120ms var(--ease)}
+.svc a:hover{border-color:var(--navy)}
+.svc .k{font:400 15px/1.4 var(--font-text);color:var(--ink-2)}
+.svc .v{font:600 21px/1.25 var(--font-head);color:var(--ink)}
+.svc a .k{margin-top:auto}
+.svc .v bdi{font-size:26px;white-space:nowrap}
+@media (max-width:560px){.svc .v{font-size:18px}.svc .v bdi{font-size:22px}.svc a{padding:18px 16px;min-height:112px}}
+.svc a.urgent{background:var(--plate);border-color:var(--plate-ink)}
+.svc a.urgent .k{color:var(--plate-ink)}
+@media (max-width:1100px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== product tiles (Apple-style) ===== */
+.tiles{padding:12px 0 0}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.tile{position:relative;border-radius:var(--r);background:var(--bg-2);padding:72px 48px 64px;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.tile .h2{max-width:16ch}
+.tile .lead{margin:16px auto 0;max-width:36ch}
+.tile .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
+.tile .art{margin-top:auto;padding-top:40px;width:100%;display:flex;justify-content:center}
+.tile.navy{background:var(--navy);color:#fff}
+.tile.wide{grid-column:1 / -1;min-height:480px}
+.big-num{font:700 clamp(96px,12vw,180px)/.9 var(--font-head);letter-spacing:-.03em;color:var(--navy)}
+@media (max-width:900px){.tgrid{grid-template-columns:1fr;padding:12px 0}.tile{padding:48px 24px 40px;min-height:0}}
+
+/* ===== catalogue (all products & services) ===== */
+.cat{padding:120px 0 40px}
+.cat .h2{margin-bottom:48px}
+.cat .intro{margin-bottom:56px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+.cgrid section h3{font:600 22px/1.25 var(--font-head);padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.cgrid section h3 a{text-decoration:none}
+.cgrid section h3 a:hover{color:var(--navy)}
+.cgrid li a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font:500 17px/1.35 var(--font-text)}
+.cgrid li a::after{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-left:1.5px solid var(--line-2);border-bottom:1.5px solid var(--line-2);transform:rotate(45deg)}
+.cgrid li a:hover{color:var(--navy)}
+.cgrid li a:hover::after{border-color:var(--navy)}
+.cgrid .sub{font:600 13px/1.4 var(--font-text);color:var(--ink-2);padding:20px 0 4px}
+@media (max-width:1000px){.cgrid{grid-template-columns:1fr;gap:40px}}
+
+/* ===== about ===== */
+.about{padding:120px 0}
+.about .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center}
+.about p.body{margin-top:24px;font-size:19px;line-height:1.7;color:var(--ink-2);max-width:60ch}
+.about .map{justify-self:center;width:min(100%,340px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:88px;border-top:1px solid var(--line)}
+.facts div{padding:28px 28px 0 0;border-inline-start:1px solid var(--line)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts dt{font:700 clamp(40px,4.4vw,64px)/1 var(--font-head);color:var(--navy);letter-spacing:-.02em}
+.facts dt small{font-size:.45em;font-weight:600;margin-inline-start:4px}
+.facts dd{margin:12px 0 0;color:var(--ink-2);max-width:26ch;padding-inline-end:20px}
+@media (max-width:900px){.about .grid{grid-template-columns:1fr;gap:40px}.about .map{width:220px;justify-self:start}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:24px 0;border-inline-start:0;border-bottom:1px solid var(--line)}}
+
+/* ===== field ops (YouTube) ===== */
+.field{background:var(--navy-deep);color:#fff}
+.field .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
+.field figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:371/180}
+.field figure img{width:100%;height:100%;object-fit:cover}
+.field .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.field .wrap{grid-template-columns:1fr;gap:32px;padding-top:64px;padding-bottom:64px}}
+
+/* ===== emergency ===== */
+.sos{background:var(--navy);color:#fff}
+.sos .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:56px;padding-bottom:56px;flex-wrap:wrap}
+.sos p{color:var(--ink-on-navy);margin-top:8px}
+.sos .acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* ===== footer ===== */
+.ftr{background:#fff;padding:72px 0 32px;font-size:15px}
+.ftr .top{display:grid;grid-template-columns:minmax(0,4fr) repeat(4,minmax(0,2fr));gap:40px}
+.ftr h2{font:600 15px/1.4 var(--font-head);margin-bottom:14px}
+.ftr li{padding:4px 0}
+.ftr a{text-decoration:none;color:var(--ink-2)}
+.ftr a:hover{color:var(--navy);text-decoration:underline}
+.ftr .contact a{color:var(--ink)}
+.ftr .contact li{display:flex;gap:10px}
+.ftr .contact .k{color:var(--ink-2);min-width:120px}
+.ftr .social{display:flex;gap:8px;margin-top:20px}
+.ftr .social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.ftr .social a:hover{border-color:var(--navy);color:var(--navy)}
+.ftr .social svg{width:18px;height:18px;fill:currentColor}
+.ftr .bottom{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.ftr .bottom .end{margin-inline-start:auto}
+.ftr .brand svg{height:44px;margin-bottom:24px}
+@media (max-width:1000px){.ftr .top{grid-template-columns:repeat(2,minmax(0,1fr))}.ftr .top>div:first-child{grid-column:1 / -1}}
+
+/* floating whatsapp + mobile bar */
+.fab{position:fixed;inset-inline-end:24px;bottom:24px;z-index:40;width:56px;height:56px;border-radius:50%;background:#1f8f4e;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.fab svg{width:28px;height:28px;fill:currentColor}
+.mbar{display:none}
+@media (max-width:760px){
+  .fab{bottom:84px;inset-inline-end:16px}
+  .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;height:64px;padding:0 var(--gut) env(safe-area-inset-bottom);background:var(--navy);color:#fff;align-items:center;justify-content:space-between;font:600 16px var(--font-head)}
+  body{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<!-- utility -->
+<div class="util">
+  <div class="wrap">
+    <div class="dd" id="loginDD">
+      <button aria-expanded="false" aria-controls="loginList">כניסת משתמשים</button>
+      <ul id="loginList">
+        <li><a href="https://www.ituran.com/iweb2/">כניסה ללקוחות ניהול ציי רכב</a></li>
+        <li><a href="https://www.ituran.co.il/app/chooseUser/enforcer">אוכפים</a></li>
+        <li><a href="https://www.ituran.co.il/app/chooseUser/carAgent">סוכני רכב</a></li>
+        <li><a href="https://www.ituran.co.il/app/chooseUser/insurance">תחום ביטוח</a></li>
+      </ul>
+    </div>
+    <div class="end">
+      <a class="hide-m" href="https://www.ituran.co.il/ituranfront/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/">נגישות האתר</a>
+      <a class="hide-m" href="https://www.ituran.com/ituranglobal/" lang="en">Ituran Global</a>
+      <a href="https://www.ituran.co.il/ituranfront/en/" lang="en" aria-label="עבור לאתר באנגלית">ENG</a>
+    </div>
+  </div>
+</div>
+
+<!-- header -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="https://www.ituran.co.il/ituranfront/" aria-label="איתוראן, לדף הבית"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231" aria-hidden="true" focusable="false"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#00306b" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></a>
+    <nav aria-label="ראשי">
+      <ul class="mnav">
+        <li><button aria-expanded="false" aria-controls="m-about">אודות איתוראן</button></li>
+        <li><button aria-expanded="false" aria-controls="m-service">שירות לקוחות</button></li>
+        <li><button aria-expanded="false" aria-controls="m-fleet">פתרונות ניהול ציי רכב</button></li>
+        <li><button aria-expanded="false" aria-controls="m-safety">מערכות איתור ומיגון</button></li>
+        <li><button aria-expanded="false" aria-controls="m-comfort">מעטפת שירותים ללקוח</button></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="searchBtn" aria-expanded="false" aria-controls="searchbar" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <a class="icon-btn wa" href="https://wa.me/972528333325" aria-label="פתיחת יישום ווטסאפ"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg></a>
+      <a class="plate" href="tel:*325" aria-label="חייגו כוכבית 325"><bdi>*325</bdi></a>
+      <button class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="פתיחת התפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+
+  <div class="searchbar" id="searchbar">
+    <div class="wrap">
+      <form action="https://www.ituran.co.il/ituranfront/" method="get" role="search">
+        <label class="sr" for="q">חיפוש באתר</label>
+        <input id="q" name="s" type="search" placeholder="חיפוש באתר איתוראן">
+        <button class="btn btn-primary" type="submit">חיפוש</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="mega" id="m-about">
+    <div class="wrap">
+      <div class="lead-col"><p class="h4">אודות איתוראן</p><a class="link" href="https://www.ituran.co.il/ituranfront/about/">לעמוד אודות</a></div>
+      <div class="cols">
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/">אודות</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/subsidiaries/">חברות הבת של איתוראן</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/about-2/">איתוראן בעולם</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/action-2/">פעילות מבצעית</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/community/">איתוראן בקהילה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/community/community-projects/">פרוייקטים איתוראן בקהילה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/in-the-press/">איתוראן בתקשורת</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/wanted/">קריירה באיתוראן</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/contact-us/">צור קשר</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/code-practice/">אחריות תאגידית</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/privacy-policy/">מדיניות פרטיות</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%9c%d7%90%d7%99%d7%a9%d7%95%d7%a8-%d7%97%d7%99%d7%95%d7%91-%d7%91%d7%9b%d7%a8%d7%98%d7%99%d7%a1-%d7%90%d7%a9%d7%a8%d7%90%d7%99/">תנאי שימוש לאישור חיוב בכרטיס אשראי</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/whatsapp-privacy-policy/">מדיניות פרטיות למתן שירות בוואטסאפ</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="m-service">
+    <div class="wrap">
+      <div class="lead-col"><p class="h4">שירות לקוחות</p><a class="link" href="https://www.ituran.co.il/ituranfront/customer-service/">לעמוד שירות לקוחות</a></div>
+      <div class="cols">
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-call-center/">מוקד שירות לקוחות</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/operational-call-center/">מרכז בקרה ארצי (מב״א)</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/big-call-center/">מוקד איתוראן BIG</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%a8%d7%9b%d7%96%d7%99-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%95%d7%aa%d7%9e%d7%99%d7%9b%d7%94/">מרכזי שירות ומכירה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-service-forms/">מסמכים לצפייה והורדה</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%94%d7%a1%d7%9b%d7%9d-%d7%aa%d7%a0%d7%90%d7%99%d7%9d-%d7%9b%d7%9c%d7%9c%d7%99%d7%99%d7%9d/">הסכם תנאים כלליים</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%aa%d7%9f-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%9c%d7%a7%d7%95%d7%99%d7%99-%d7%a9%d7%9e%d7%99%d7%a2%d7%94/">מדיניות מתן שירות ללקויי שמיעה</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="m-fleet">
+    <div class="wrap">
+      <div class="lead-col"><p class="h4">פתרונות ניהול ציי רכב</p><a class="link" href="https://www.ituran.co.il/ituranfront/fleet-management/">לכל הפתרונות</a></div>
+      <div class="cols">
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/ituran-online/">FLEET MANAGEMENT</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/management-systems/">מערכות ניהול ומידע</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/our-clients/">לקוחותינו</a></li>
+          <li><a href="https://www.ituran.com/iweb2/">כניסה למערכת ניהול ציי רכב</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/contact-us-fleet-managment/">צור קשר מחלקת ניהול ציי רכב</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/gps/">ניהול ציי רכב באמצעות GPS</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-fleet-app/">איתוראן FLEET APP</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/icare-system/">מערכת iCARE</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/diagnostics/">איתוראן דיאגנוסטיקה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/safty-system/">איתוראן SAFETY</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/exceptional/">מערכת ניתוח נסיעות חריגות</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/log/">מערכת ניהול לוגיסטי</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/striking/">מערכת השבתה מתוזמנת מרחוק</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/temperture/">בקרת טמפרטורה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/lane/">איתוראן נתיבים</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-flash/">איתוראן FLASH</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="m-safety">
+    <div class="wrap">
+      <div class="lead-col"><p class="h4">מערכות איתור ומיגון</p><a class="link" href="https://www.ituran.co.il/ituranfront/safety-systems/">לכל המערכות</a></div>
+      <div class="cols">
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8-%d7%95%d7%a1%d7%99%d7%9b%d7%95%d7%9c-%d7%92%d7%a0%d7%99%d7%91%d7%aa-%d7%a8%d7%9b%d7%91/">איתור וסיכול גניבת רכב</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-scooter/">איתוראן לאופנועים</a></li>
+          <li><a href="https://ticktrack.ituran.co.il/">איתוראן לקורקינט / אופניים חשמליים</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/equipment-and-goods/">סיכול גניבת ציוד וסחורות</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/engineering-equipment/">סיכול גניבת כלי צמ״ה</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/personal-protection/">מיגון אישי</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/ituran-hidden-emergency-button/">איתוראן לחצן מצוקה</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="m-comfort">
+    <div class="wrap">
+      <div class="lead-col"><p class="h4">מעטפת שירותים ללקוח</p><a class="link" href="https://www.ituran.co.il/ituranfront/comfort-services-2/">לכל השירותים</a></div>
+      <div class="cols">
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">איתוראן APP</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%a1%d7%a8%d7%98%d7%95%d7%a0%d7%99-%d7%94%d7%93%d7%a8%d7%9b%d7%94-%d7%90%d7%a4%d7%9c%d7%99%d7%a7%d7%a6%d7%99%d7%aa-%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f/">סרטוני הדרכה לאפליקצית איתוראן</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-flash-comfort/">איתוראן FLASH</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-big-2/">איתוראן BIG</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-sos/">איתוראן SOS</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%91%d7%93%d7%99%d7%a7%d7%95%d7%aa-%d7%9e%d7%99%d7%92%d7%95%d7%9f-%d7%9e%d7%a8%d7%97%d7%95%d7%a7/">בדיקות מיגון מרחוק</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="תפריט">
+  <div class="top"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231" aria-hidden="true" focusable="false"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#00306b" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></span><button class="icon-btn" id="drawerClose" aria-label="סגירת התפריט"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <details><summary>אודות איתוראן</summary><ul><li><a href="https://www.ituran.co.il/ituranfront/about/">לעמוד אודות</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/">אודות</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/subsidiaries/">חברות הבת של איתוראן</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/about-2/">איתוראן בעולם</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/action-2/">פעילות מבצעית</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/community/">איתוראן בקהילה</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/community/community-projects/">פרוייקטים איתוראן בקהילה</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/in-the-press/">איתוראן בתקשורת</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/wanted/">קריירה באיתוראן</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/contact-us/">צור קשר</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/code-practice/">אחריות תאגידית</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/privacy-policy/">מדיניות פרטיות</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%9c%d7%90%d7%99%d7%a9%d7%95%d7%a8-%d7%97%d7%99%d7%95%d7%91-%d7%91%d7%9b%d7%a8%d7%98%d7%99%d7%a1-%d7%90%d7%a9%d7%a8%d7%90%d7%99/">תנאי שימוש לאישור חיוב בכרטיס אשראי</a></li><li><a href="https://www.ituran.co.il/ituranfront/about/whatsapp-privacy-policy/">מדיניות פרטיות למתן שירות בוואטסאפ</a></li></ul></details>
+  <details><summary>שירות לקוחות</summary><ul><li><a href="https://www.ituran.co.il/ituranfront/customer-service/">לעמוד שירות לקוחות</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-call-center/">מוקד שירות לקוחות</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/operational-call-center/">מרכז בקרה ארצי (מב״א)</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/big-call-center/">מוקד איתוראן BIG</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%a8%d7%9b%d7%96%d7%99-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%95%d7%aa%d7%9e%d7%99%d7%9b%d7%94/">מרכזי שירות ומכירה</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-service-forms/">מסמכים לצפייה והורדה</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%94%d7%a1%d7%9b%d7%9d-%d7%aa%d7%a0%d7%90%d7%99%d7%9d-%d7%9b%d7%9c%d7%9c%d7%99%d7%99%d7%9d/">הסכם תנאים כלליים</a></li><li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%aa%d7%9f-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%9c%d7%a7%d7%95%d7%99%d7%99-%d7%a9%d7%9e%d7%99%d7%a2%d7%94/">מדיניות מתן שירות ללקויי שמיעה</a></li></ul></details>
+  <details><summary>פתרונות ניהול ציי רכב</summary><ul><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/">לכל הפתרונות</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/ituran-online/">FLEET MANAGEMENT</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/management-systems/">מערכות ניהול ומידע</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/our-clients/">לקוחותינו</a></li><li><a href="https://www.ituran.com/iweb2/">כניסה למערכת ניהול ציי רכב</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/contact-us-fleet-managment/">צור קשר מחלקת ניהול ציי רכב</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/gps/">ניהול ציי רכב באמצעות GPS</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-fleet-app/">איתוראן FLEET APP</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/icare-system/">מערכת iCARE</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/diagnostics/">איתוראן דיאגנוסטיקה</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/safty-system/">איתוראן SAFETY</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/exceptional/">מערכת ניתוח נסיעות חריגות</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/log/">מערכת ניהול לוגיסטי</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/striking/">מערכת השבתה מתוזמנת מרחוק</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/temperture/">בקרת טמפרטורה</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/lane/">איתוראן נתיבים</a></li><li><a href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-flash/">איתוראן FLASH</a></li></ul></details>
+  <details><summary>מערכות איתור ומיגון</summary><ul><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/">לכל המערכות</a></li><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8-%d7%95%d7%a1%d7%99%d7%9b%d7%95%d7%9c-%d7%92%d7%a0%d7%99%d7%91%d7%aa-%d7%a8%d7%9b%d7%91/">איתור וסיכול גניבת רכב</a></li><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-scooter/">איתוראן לאופנועים</a></li><li><a href="https://ticktrack.ituran.co.il/">איתוראן לקורקינט / אופניים חשמליים</a></li><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/equipment-and-goods/">סיכול גניבת ציוד וסחורות</a></li><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/engineering-equipment/">סיכול גניבת כלי צמ״ה</a></li><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/personal-protection/">מיגון אישי</a></li><li><a href="https://www.ituran.co.il/ituranfront/safety-systems/ituran-hidden-emergency-button/">איתוראן לחצן מצוקה</a></li></ul></details>
+  <details><summary>מעטפת שירותים ללקוח</summary><ul><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/">לכל השירותים</a></li><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">איתוראן APP</a></li><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%a1%d7%a8%d7%98%d7%95%d7%a0%d7%99-%d7%94%d7%93%d7%a8%d7%9b%d7%94-%d7%90%d7%a4%d7%9c%d7%99%d7%a7%d7%a6%d7%99%d7%aa-%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f/">סרטוני הדרכה לאפליקצית איתוראן</a></li><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-flash-comfort/">איתוראן FLASH</a></li><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-big-2/">איתוראן BIG</a></li><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-sos/">איתוראן SOS</a></li><li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%91%d7%93%d7%99%d7%a7%d7%95%d7%aa-%d7%9e%d7%99%d7%92%d7%95%d7%9f-%d7%9e%d7%a8%d7%97%d7%95%d7%a7/">בדיקות מיגון מרחוק</a></li></ul></details>
+  <div class="foot">
+    <a class="plate lg" href="tel:*325" aria-label="חייגו כוכבית 325" style="align-self:flex-start"><bdi>*325</bdi></a>
+    <a class="link" href="https://wa.me/972528333325">בערוץ הוואטסאפ</a>
+    <a class="link" href="https://www.ituran.co.il/ituranfront/en/" lang="en">English</a>
+  </div>
+</div>
+
+<main id="main">
+  <h1 class="sr">איתוראן איתור ושליטה בע״מ</h1>
+
+  <!-- hero: the campaigns from the current homepage slider -->
+  <section class="hero playing" id="hero" aria-label="סרטון תדמית של איתוראן">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- Ituran's own background reel, served from ituran.com (desktop 960×450, portrait version for mobile). If it can't load, the stills below cross-fade. -->
+      <video id="bgVideo" muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" x-webkit-airplay="deny" oncontextmenu="return false"
+        data-desktop="https://www.ituran.com/ituranglobal/wp-content/uploads/2023/02/Ituran_BGdesktop-960px-small_optimized.mp4"
+        data-mobile="https://www.ituran.com/ituranglobal/wp-content/uploads/2023/02/Ituran_BG_mobile_Stand-small_optimized.mp4"></video>
+      <div class="frame on" style="background-image:url(https://i.ytimg.com/vi/kAdlDy1rci0/maxresdefault.jpg)"></div>
+      <div class="frame" style="background-image:url(https://i.ytimg.com/vi/cXh8Dto3UeM/maxresdefault.jpg)"></div>
+      <div class="frame" style="background-image:url(https://i.ytimg.com/vi/v9HnZQLILno/maxresdefault.jpg)"></div>
+      <div class="frame" style="background-image:url(https://i.ytimg.com/vi/m0maIJPEDUg/maxresdefault.jpg)"></div>
+      <div class="frame" style="background-image:url(https://i.ytimg.com/vi/EwXWnpvqg2A/maxresdefault.jpg)"></div>
+    </div>
+    <div class="hero-shield" aria-hidden="true"></div>
+    <div class="hero-logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#ffffff" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></div>
+    <button class="pause" id="pause" aria-label="עצירת הסרטון"><svg viewBox="0 0 24 24" id="pauseIcon"><path d="M9 6v12M15 6v12"/></svg></button>
+  </section>
+
+  <!-- service -->
+  <section class="service" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="svc-h">מוקד שירות הלקוחות</h2>
+        <a class="link" href="https://www.ituran.co.il/ituranfront/customer-service/">לכל ערוצי השירות</a>
+      </div>
+      <div class="svc">
+        <a class="urgent" href="tel:*325"><span class="v"><bdi>*325</bdi></span><span class="k">מכל טלפון נייד</span></a>
+        <a href="tel:03-6533515"><span class="v"><bdi>03-6533515</bdi></span><span class="k">טלפון</span></a>
+        <a href="https://wa.me/972528333325"><span class="v">שליחת הודעה</span><span class="k">בערוץ הוואטסאפ</span></a>
+        <a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%a8%d7%9b%d7%96%d7%99-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%95%d7%aa%d7%9e%d7%99%d7%9b%d7%94/"><span class="v">מרכזי שירות ומכירה</span><span class="k">שירות פנים אל פנים</span></a>
+        <a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%91%d7%93%d7%99%d7%a7%d7%95%d7%aa-%d7%9e%d7%99%d7%92%d7%95%d7%9f-%d7%9e%d7%a8%d7%97%d7%95%d7%a7/"><span class="v">בדיקות מיגון מרחוק</span><span class="k">בלי נסיעה, בלי המתנה</span></a>
+        <a href="https://www.ituran.co.il/ituranfront/customer-service/customers-service-forms/"><span class="v">מסמכים לצפייה והורדה</span><span class="k">טפסים</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- product tiles -->
+  <section class="tiles" aria-label="מוצרים נבחרים">
+    <div class="tgrid">
+      <article class="tile">
+        <div class="big-num" aria-hidden="true">12,000</div>
+        <h2 class="h3" style="margin-top:16px">אופניים וקורקינטים חשמליים כבר ממוגנים עם איתוראן Tick Track</h2>
+        <p class="lead">מה איתך?</p>
+        <div class="actions"><a class="btn btn-primary" href="https://ticktrack.ituran.co.il/">לאתר Tick Track</a></div>
+      </article>
+      <article class="tile navy on-navy">
+        <h2 class="h2">איתוראן MOTO</h2>
+        <p class="lead">הדור החדש לאופנועים. אפשר לישון בשקט, באיתוראן ערים.</p>
+        <div class="actions"><a class="btn btn-primary" href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-scooter/">לאיתוראן לאופנועים</a></div>
+        <div class="art"><img loading="lazy" src="https://www.ituran.co.il/ituranfront/wp-content/uploads/2025/12/2684_MOTO-Banner_262x297.jpg" alt="" width="262" height="297" style="border-radius:10px"></div>
+      </article>
+      <article class="tile">
+        <h2 class="h2">איתוראן APP</h2>
+        <p class="lead">גם כשאינכם ברכב, מצב הסוללה, טווח הנסיעה ועוד זמינים בנייד בלחיצת כפתור.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">לאיתוראן APP</a>
+          <a class="btn btn-ghost" href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%a1%d7%a8%d7%98%d7%95%d7%a0%d7%99-%d7%94%d7%93%d7%a8%d7%9b%d7%94-%d7%90%d7%a4%d7%9c%d7%99%d7%a7%d7%a6%d7%99%d7%aa-%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f/">סרטוני הדרכה</a>
+        </div>
+      </article>
+      <article class="tile">
+        <h2 class="h2">איתוראן FLASH</h2>
+        <p class="lead">מערכת המתריעה על מכמונות מהירות בדרך. חוסכים נקודות וקנסות מיותרים.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-flash-comfort/">לאיתוראן FLASH</a>
+          <a class="btn btn-ghost" href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-flash/">איתוראן FLASH לציי רכב</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- everything Ituran offers -->
+  <section class="cat" aria-labelledby="cat-h">
+    <div class="wrap">
+      <h2 class="h2" id="cat-h">מוצרים ושירותים</h2>
+      <div class="cgrid">
+        <section aria-labelledby="c1">
+          <h3 id="c1"><a href="https://www.ituran.co.il/ituranfront/safety-systems/">מערכות איתור ומיגון</a></h3>
+          <ul>
+            <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8-%d7%95%d7%a1%d7%99%d7%9b%d7%95%d7%9c-%d7%92%d7%a0%d7%99%d7%91%d7%aa-%d7%a8%d7%9b%d7%91/">איתור וסיכול גניבת רכב</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-scooter/">איתוראן לאופנועים</a></li>
+            <li><a href="https://ticktrack.ituran.co.il/">איתוראן לקורקינט / אופניים חשמליים</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/equipment-and-goods/">סיכול גניבת ציוד וסחורות</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/engineering-equipment/">סיכול גניבת כלי צמ״ה</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/personal-protection/">מיגון אישי</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/ituran-hidden-emergency-button/">איתוראן לחצן מצוקה</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="c2">
+          <h3 id="c2"><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/">מעטפת שירותים ללקוח</a></h3>
+          <ul>
+            <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">איתוראן APP</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%a1%d7%a8%d7%98%d7%95%d7%a0%d7%99-%d7%94%d7%93%d7%a8%d7%9b%d7%94-%d7%90%d7%a4%d7%9c%d7%99%d7%a7%d7%a6%d7%99%d7%aa-%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f/">סרטוני הדרכה לאפליקצית איתוראן</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-flash-comfort/">איתוראן FLASH</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-big-2/">איתוראן BIG</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-sos/">איתוראן SOS</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%91%d7%93%d7%99%d7%a7%d7%95%d7%aa-%d7%9e%d7%99%d7%92%d7%95%d7%9f-%d7%9e%d7%a8%d7%97%d7%95%d7%a7/">בדיקות מיגון מרחוק</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="c3">
+          <h3 id="c3"><a href="https://www.ituran.co.il/ituranfront/fleet-management/">פתרונות ניהול ציי רכב</a></h3>
+          <ul>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/ituran-online/">FLEET MANAGEMENT</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/gps/">ניהול ציי רכב באמצעות GPS</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-fleet-app/">איתוראן FLEET APP</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/icare-system/">מערכת iCARE</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/diagnostics/">איתוראן דיאגנוסטיקה</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/safty-system/">איתוראן SAFETY</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/exceptional/">מערכת ניתוח נסיעות חריגות</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/log/">מערכת ניהול לוגיסטי</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/striking/">מערכת השבתה מתוזמנת מרחוק</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/temperture/">בקרת טמפרטורה</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/lane/">איתוראן נתיבים</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-flash/">איתוראן FLASH</a></li>
+          </ul>
+          <ul>
+            <li><a href="https://www.ituran.com/iweb2/">כניסה למערכת ניהול ציי רכב</a></li>
+            <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/contact-us-fleet-managment/">צור קשר מחלקת ניהול ציי רכב</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <h2 class="h2" id="about-h">כל הסיבות לסמוך על איתוראן</h2>
+          <p class="body">איתוראן היא החברה המובילה בתחומה המעניקה שירותי איתור ומיגון מתקדמים לרכב ולנהג. איתוראן מתמחה בסיכול גניבות, איתור כלי רכב, סחורות וציוד ובמתן שירותי מידע, ניווט ועזרה בדרך.</p>
+          <p class="body">מערכת איתוראן פועלת באמצעות טכנולוגיה ייחודית שפותחה במקורה לטובת איתור טייסים במצוקה והוסבה ליישומים אזרחיים. איתוראן הוקמה בשנת 1995 והיא החברה המובילה בעולם באספקת שירותי איתור, מיגון ותקשורת לרכב ולנהג.</p>
+          <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-ghost" href="https://www.ituran.co.il/ituranfront/about/">אודות איתוראן</a>
+            <a class="btn btn-ghost" href="https://www.ituran.co.il/ituranfront/about/about-2/">איתוראן בעולם</a>
+          </div>
+        </div>
+        <div class="map" aria-hidden="true"><svg viewBox="-1.3 -4.9 186.1 238.5" width="100%"><circle cx="91.7" cy="7.1" r="5.26" fill="#00a8e1"/><circle cx="121.6" cy="7.7" r="5.25" fill="#00a8e1"/><circle cx="62.7" cy="7.9" r="5.2" fill="#00a8e1"/><circle cx="91.7" cy="30.2" r="9.75" fill="#00a8e1"/><circle cx="121.6" cy="30.2" r="9.75" fill="#00a8e1"/><circle cx="62.8" cy="30.5" r="9.71" fill="#00a8e1"/><circle cx="35.3" cy="30.3" r="5.23" fill="#00a8e1"/><circle cx="148.9" cy="30.3" r="5.24" fill="#00a8e1"/><circle cx="91.9" cy="54.8" r="10.72" fill="#00a8e1"/><circle cx="35.3" cy="54.9" r="10.12" fill="#00a8e1"/><circle cx="148.9" cy="54.9" r="10.12" fill="#00a8e1"/><circle cx="62.8" cy="55.1" r="10.17" fill="#00a8e1"/><circle cx="121.8" cy="54.9" r="10.11" fill="#00a8e1"/><circle cx="10.7" cy="54.9" r="5.24" fill="#00a8e1"/><circle cx="172.8" cy="54.9" r="5.26" fill="#00a8e1"/><circle cx="35.3" cy="78.2" r="10.15" fill="#00a8e1"/><circle cx="91.6" cy="78.3" r="10.75" fill="#00a8e1"/><circle cx="121.6" cy="78.2" r="10.18" fill="#00a8e1"/><circle cx="148.9" cy="78.3" r="10.15" fill="#00a8e1"/><circle cx="62.8" cy="78.6" r="10.2" fill="#00a8e1"/><circle cx="10.8" cy="78.3" r="5.22" fill="#00a8e1"/><circle cx="172.5" cy="78.3" r="5.23" fill="#00a8e1"/><circle cx="91.7" cy="102.2" r="10.71" fill="#00a8e1"/><circle cx="121.6" cy="102.2" r="10.19" fill="#00a8e1"/><circle cx="148.9" cy="102.2" r="10.13" fill="#00a8e1"/><circle cx="62.8" cy="102.5" r="10.16" fill="#00a8e1"/><circle cx="35.3" cy="102.2" r="9.74" fill="#00a8e1"/><circle cx="10.8" cy="102.1" r="5.17" fill="#00a8e1"/><circle cx="172.5" cy="102.2" r="5.3" fill="#00a8e1"/><circle cx="91.6" cy="126.4" r="10.75" fill="#00a8e1"/><circle cx="35.3" cy="126.4" r="10.09" fill="#00a8e1"/><circle cx="62.8" cy="126.4" r="10.14" fill="#00a8e1"/><circle cx="121.6" cy="126.4" r="10.15" fill="#00a8e1"/><circle cx="10.8" cy="125.8" r="5.22" fill="#00a8e1"/><circle cx="91.7" cy="150.5" r="10.75" fill="#00a8e1"/><circle cx="62.8" cy="150.3" r="10.19" fill="#00a8e1"/><circle cx="121.6" cy="150.4" r="10.15" fill="#00a8e1"/><circle cx="35.3" cy="149.9" r="5.26" fill="#00a8e1"/><circle cx="91.6" cy="174.5" r="10.75" fill="#00a8e1"/><circle cx="62.8" cy="174.3" r="9.76" fill="#00a8e1"/><circle cx="121.6" cy="174.4" r="9.71" fill="#00a8e1"/><circle cx="35.3" cy="174.4" r="5.29" fill="#00a8e1"/><circle cx="91.6" cy="197.9" r="9.78" fill="#00a8e1"/><circle cx="121.6" cy="198.0" r="5.22" fill="#00a8e1"/><circle cx="62.8" cy="198.2" r="5.18" fill="#00a8e1"/><circle cx="91.9" cy="221.6" r="5.29" fill="#00a8e1"/><circle cx="149" cy="128.3" r="9.08" fill="#7ac92a"/></svg></div>
+      </div>
+      <dl class="facts">
+        <div><dt>1995</dt><dd>השנה בה הוקמה איתוראן</dd></div>
+        <div><dt>610</dt><dd>חוליות גנבי רכב נתפסו ב-2025</dd></div>
+        <div><dt>3.3<small>מיליארד ₪</small></dt><dd>מעצרן של חוליות הגנבים חסך למשק הישראלי</dd></div>
+        <div><dt>2.7<small>מיליון</small></dt><dd>מינויים בארץ ובעולם</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- action from the field -->
+  <section class="field" aria-labelledby="field-h">
+    <div class="wrap">
+      <div>
+        <h2 class="h2" id="field-h">אקשן מהשטח</h2>
+        <p class="lead" style="margin-top:20px;color:var(--ink-on-navy)">איתוראן היא החברה המובילה בעולם בסיכול גניבות רכב, ציוד וסחורות. ערוץ אקשן מהשטח פותח צוהר למתרחש מדי לילה בפעילות המבצעית שלנו.</p>
+        <div class="actions">
+          <a class="btn btn-primary" style="background:#fff;color:var(--navy)" href="https://www.youtube.com/channel/UCdvPk79OxGDAFm1p3IXbF9A">לערוץ ביוטיוב</a>
+          <a class="btn btn-ghost" style="border-color:rgba(255,255,255,.55);color:#fff" href="https://www.ituran.co.il/ituranfront/about/action-2/">פעילות מבצעית</a>
+        </div>
+      </div>
+      <figure><a href="https://www.youtube.com/channel/UCdvPk79OxGDAFm1p3IXbF9A" aria-label="ערוץ אקשן מהשטח ביוטיוב"><img loading="lazy" src="https://www.ituran.co.il/ituranfront/wp-content/uploads/2025/05/Action-371x180-1.jpg" alt="" width="371" height="180"></a></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="brand" href="https://www.ituran.co.il/ituranfront/" aria-label="איתוראן, לדף הבית"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231" aria-hidden="true" focusable="false"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#00306b" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></a>
+        <h2>צור קשר</h2>
+        <ul class="contact">
+          <li><span class="k">מכל טלפון נייד</span><a href="tel:*325"><bdi>*325</bdi></a></li>
+          <li><span class="k">טלפון</span><a href="tel:03-6533515"><bdi>03-6533515</bdi></a></li>
+          <li><span class="k">פקס</span><span><bdi>03-5571789</bdi></span></li>
+          <li><span class="k">בערוץ הוואטסאפ</span><a href="https://wa.me/972528333325">שליחת הודעה</a></li>
+        </ul>
+        <div class="social">
+          <a href="https://www.facebook.com/ituran.il?mibextid=LQQJ4d" aria-label="איתוראן בפייסבוק"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="https://www.instagram.com/ituran_il/?igsh=MWExbnVxM3NraXV3Yw%3D%3D" aria-label="איתוראן באינסטגרם"><svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8zM17.2 5.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 3c-2.4 0-2.7 0-3.7.1C5.7 3.2 4.2 4.6 4.1 7.3 4 8.3 4 8.6 4 12s0 3.7.1 4.7c.1 2.6 1.6 4.1 4.2 4.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c2.6-.1 4.1-1.6 4.2-4.2.1-1 .1-1.3.1-4.7s0-3.7-.1-4.7c-.1-2.6-1.6-4.1-4.2-4.2C14.7 3 14.4 3 12 3z"/></svg></a>
+          <a href="https://www.youtube.com/user/ituranlive" aria-label="איתוראן ביוטיוב"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="https://www.tiktok.com/@ituran_il?_t=8mg1T5kGSL2&amp;_r=1" aria-label="איתוראן בטיקטוק"><svg viewBox="0 0 24 24"><path d="M16.5 3c.3 2.2 1.6 3.6 3.5 3.8v3a7 7 0 0 1-3.5-1.1v6.1A5.8 5.8 0 1 1 10.7 9v3.1a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2>מוצרים ושירותים</h2>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">האפליקציה החדשה של איתוראן</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/%d7%9e%d7%a2%d7%a8%d7%9b%d7%aa-%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-safety/">איתוראן SAFETY</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-sos/">איתוראן SOS</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-flash-comfort/">איתוראן FLASH</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%90%d7%99%d7%aa%d7%95%d7%a8%d7%90%d7%9f-big-2/">איתוראן BIG</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/">איתוראן FLEET MANAGEMENT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>לינקים שימושיים</h2>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/contact-us/">צור קשר</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%a8%d7%9b%d7%96%d7%99-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%95%d7%aa%d7%9e%d7%99%d7%9b%d7%94/">מרכזי שירות ומכירה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/%d7%aa%d7%91%d7%99%d7%a2%d7%95%d7%aa-%d7%95%d7%94%d7%a1%d7%93%d7%a8%d7%99-%d7%a4%d7%a9%d7%a8%d7%94/">תביעות והסדרי פשרה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/wanted/">קריירה באיתוראן</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-service-forms/">מסמכים לצפייה והורדה</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>אודות</h2>
+        <ul>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/">אודות איתוראן</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/subsidiaries/">חברות הבת של איתוראן</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/in-the-press/">איתוראן בתקשורת</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/community/">איתוראן בקהילה</a></li>
+          <li><a href="https://www.ituran.co.il/ituranfront/about/code-practice/">אחריות תאגידית</a></li>
+          <li><a href="https://www.ituran.com/ituranglobal/" lang="en">Ituran Global</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>כניסת משתמשים</h2>
+        <ul>
+          <li><a href="https://www.ituran.com/iweb2/">ניהול ציי רכב</a></li>
+          <li><a href="https://www.ituran.co.il/app/chooseUser/enforcer">אוכפים</a></li>
+          <li><a href="https://www.ituran.co.il/app/chooseUser/carAgent">סוכני רכב</a></li>
+          <li><a href="https://www.ituran.co.il/app/chooseUser/insurance">תחום ביטוח</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <a href="https://www.ituran.co.il/ituranfront/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/">הצהרת נגישות</a>
+      <a href="https://www.ituran.co.il/ituranfront/customer-service/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%aa%d7%9f-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%9c%d7%a7%d7%95%d7%99%d7%99-%d7%a9%d7%9e%d7%99%d7%a2%d7%94/">מדיניות מתן שירות ללקויי שמיעה</a>
+      <a href="https://www.ituran.co.il/ituranfront/about/privacy-policy/">מדיניות פרטיות</a>
+      <a href="https://www.ituran.co.il/ituranfront/wp-content/uploads/2025/05/%D7%90%D7%99%D7%AA%D7%95%D7%A8%D7%90%D7%9F-%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%9E%D7%95%D7%A9-%D7%90%D7%AA%D7%A8-1.pdf">תנאי שימוש באתר</a>
+      <a href="https://www.ituran.co.il/ituranfront/safety-systems/sitemap/">מפת האתר</a>
+      <a href="https://www.ituran.co.il/ituranfront/en/" lang="en">English</a>
+      <span class="end">איתוראן איתור ושליטה בע״מ</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/972528333325" aria-label="פתיחת יישום ווטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+
+<div class="mbar" role="region" aria-label="מוקד שירות">
+  <span>מכל טלפון נייד</span>
+  <a class="plate" href="tel:*325" aria-label="חייגו כוכבית 325"><bdi>*325</bdi></a>
+</div>
+
+<script>
+(function(){
+  /* utility dropdown */
+  var dd=document.getElementById('loginDD'),ddb=dd.querySelector('button');
+  ddb.addEventListener('click',function(){var o=!dd.classList.contains('open');dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded',false)}});
+
+  /* mega menu */
+  var btns=[].slice.call(document.querySelectorAll('.mnav button')),hdr=document.getElementById('hdr');
+  var sb=document.getElementById('searchBtn'),sbar=document.getElementById('searchbar');
+  function closeAll(except){
+    btns.forEach(function(b){if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).classList.remove('open')}});
+    if(except!==sb){sb.setAttribute('aria-expanded','false');sbar.classList.remove('open')}
+  }
+  btns.forEach(function(b){
+    var p=document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';closeAll(b);b.setAttribute('aria-expanded',o);p.classList.toggle('open',o)});
+  });
+  sb.addEventListener('click',function(){var o=sb.getAttribute('aria-expanded')!=='true';closeAll(sb);sb.setAttribute('aria-expanded',o);sbar.classList.toggle('open',o);if(o)document.getElementById('q').focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll(null);closeDrawer()}});
+  document.addEventListener('click',function(e){if(!hdr.contains(e.target))closeAll(null)});
+
+  /* drawer */
+  var dr=document.getElementById('drawer'),bg=document.getElementById('burger'),dc=document.getElementById('drawerClose');
+  function openDrawer(){dr.classList.add('open');bg.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';dc.focus()}
+  function closeDrawer(){if(!dr.classList.contains('open'))return;dr.classList.remove('open');bg.setAttribute('aria-expanded','false');document.body.style.overflow='';bg.focus()}
+  bg.addEventListener('click',openDrawer);dc.addEventListener('click',closeDrawer);
+
+  /* hero video */
+  var hero=document.getElementById('hero'),pause=document.getElementById('pause'),icon=document.getElementById('pauseIcon');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!reduced;
+  var bg=hero.querySelector('.hero-bg'),vid=document.getElementById('bgVideo'),frames=[].slice.call(bg.querySelectorAll('.frame')),fi=0,ft=null,hasVideo=false;
+  function nextFrame(){
+    clearTimeout(ft);
+    if(!playing||hasVideo)return;
+    ft=setTimeout(function(){frames[fi].classList.remove('on');fi=(fi+1)%frames.length;var f=frames[fi];f.style.animation='none';void f.offsetWidth;f.style.animation='';f.classList.add('on');nextFrame()},7000);
+  }
+  function setPlaying(p){
+    playing=p;hero.classList.toggle('playing',p);
+    pause.setAttribute('aria-label',p?'עצירת הסרטון':'הפעלת הסרטון');
+    icon.innerHTML=p?'<path d="M9 6v12M15 6v12"/>':'<path d="M8 5l11 7-11 7z"/>';
+    if(hasVideo){p?vid.play().catch(function(){}):vid.pause()}
+    nextFrame();
+  }
+  vid.addEventListener('error',function(){hasVideo=false;bg.classList.remove('has-video');nextFrame()});
+  vid.addEventListener('canplay',function(){if(hasVideo)return;hasVideo=true;bg.classList.add('has-video');clearTimeout(ft);if(playing)vid.play().catch(function(){})});
+  // reduced motion: the video still loads, shown paused on its first frame
+  vid.src=vid.getAttribute(innerWidth<=760&&innerHeight>innerWidth?'data-mobile':'data-desktop');
+  pause.addEventListener('click',function(){setPlaying(!playing)});
+  setPlaying(playing);
+})();
+</script>
+</body>
+</html>

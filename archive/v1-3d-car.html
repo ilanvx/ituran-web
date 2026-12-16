@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>איתוראן | איתור ומיגון לרכב</title>
+<meta name="description" content="איתוראן מאתרת רכבים גנובים ומחזירה אותם לבעלים מאז 1995. התקנה אצלכם, מוקד שעונה כל הלילה ואפליקציה שמראה איפה הרכב.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Miriam+Libre:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+/* ===== Ituran Plate tokens ===== */
+:root{
+  --bg:#f3f5f8;--surface:#ffffff;--ink:#0b1220;--ink-muted:#4b566b;--rule:#c9d0db;--rule-strong:#6b7891;
+  --brand-navy:#00306b;--dot:#00a8e1;--dot-green:#7ac92a;--brand-navy-ink:#ffffff;--plate:#ffcc00;--plate-ink:#0b1220;--link:#00306b;
+  --alert:#d62d20;--ok:#13703f;--focus:#00306b;
+  --font-display:Karantina,"Miriam Libre",sans-serif;--font-text:"Miriam Libre",Arial,sans-serif;
+  --radius-plate:6px;--radius-field:4px;
+  --pad:80px;--section:144px;
+  --ease:cubic-bezier(.25,1,.5,1);
+}
+.navy{--bg:#0c2347;--surface:#123063;--ink:#ffffff;--ink-muted:#b7c4da;--rule:#2b4a7e;--rule-strong:#7e95bc;--link:#ffcc00;--focus:#ffcc00}
+@media (max-width:760px){:root{--pad:20px;--section:80px}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font-text);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:var(--pad);top:-60px;background:var(--brand-navy);color:#fff;padding:12px 20px;z-index:50;border-radius:var(--radius-plate)}
+.skip:focus{top:12px}
+h1,h2,h3,p{margin:0}
+.display{font:700 clamp(88px,11vw,160px)/.84 var(--font-display);text-wrap:balance}
+.h2{font:700 clamp(54px,6.4vw,88px)/.92 var(--font-display);text-wrap:balance}
+.h3{font:700 24px/1.3 var(--font-text)}
+.lead{font:400 20px/1.6 var(--font-text);max-width:40ch;text-wrap:pretty}
+.muted{color:var(--ink-muted)}
+.small{font:400 14px/1.5 var(--font-text)}
+
+/* ===== Buttons + Plate ===== */
+.btn{font:700 17px/1 var(--font-text);height:56px;padding:0 28px;border-radius:var(--radius-plate);border:2px solid transparent;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;transition:transform 100ms var(--ease),background-color 100ms var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand-navy);color:var(--brand-navy-ink);border-color:var(--brand-navy)}
+.btn-primary:hover{background:#00244f;border-color:#00244f}
+.navy .btn-primary{background:#ffffff;color:#00306b;border-color:#ffffff}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.btn-secondary:hover{border-color:var(--ink)}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.plate{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:220px;height:72px;padding:0 44px;background:var(--plate);color:var(--plate-ink);border:2px solid var(--plate-ink);border-radius:var(--radius-plate);text-decoration:none;font:700 56px/1 var(--font-display);letter-spacing:.02em;transition:transform 100ms var(--ease)}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;border:1.5px solid var(--plate-ink)}
+.plate::before{right:14px}.plate::after{left:14px}
+.plate:active{transform:translateY(1px)}
+.plate:focus-visible{outline-color:var(--focus);outline-offset:3px}
+.plate.sm{min-width:0;height:44px;padding:0 30px;font-size:34px}
+.plate.sm::before,.plate.sm::after{width:5px;height:5px;margin-top:-2.5px}
+.plate.sm::before{right:10px}.plate.sm::after{left:10px}
+
+/* ===== Header ===== */
+.site-header{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--rule);transition:background-color 220ms var(--ease),border-color 220ms var(--ease)}
+.site-header .in{display:flex;align-items:center;gap:40px;height:76px;padding:0 var(--pad)}
+.logo{display:inline-flex;align-items:center;text-decoration:none;flex:none}
+.logo-svg{height:44px;width:auto;display:block}
+.logo-night{display:none}
+.navy .logo-day{display:none}.navy .logo-night{display:block}
+.footer .logo-svg{height:56px}
+.nav{display:flex;gap:28px;flex:1}
+.nav a{font:700 16px/1 var(--font-text);color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink)}
+.hdr-link{font:700 16px/1 var(--font-text);color:var(--link);white-space:nowrap}
+.menu-btn{display:none;background:none;border:2px solid var(--rule-strong);border-radius:var(--radius-plate);height:44px;padding:0 16px;font:700 16px/1 var(--font-text);color:var(--ink);cursor:pointer}
+@media (max-width:980px){
+  .nav,.hdr-link{display:none}
+  .site-header .in{gap:12px;justify-content:space-between;height:68px}
+  .menu-btn{display:inline-flex;align-items:center}
+  .hdr-plate{margin-inline-start:auto}
+}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);padding:20px var(--pad) 40px;display:none;flex-direction:column}
+.sheet.open{display:flex}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;height:48px;margin-bottom:24px}
+.sheet nav{display:flex;flex-direction:column}
+.sheet nav a{font:700 48px/1.15 var(--font-display);color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule)}
+
+/* ===== Scene (3D opening) ===== */
+.scene{position:relative;height:540vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chapter{position:absolute;inset-inline-start:var(--pad);top:50%;transform:translateY(-50%);width:min(560px,44vw);opacity:0;visibility:hidden;transition:opacity 220ms var(--ease),visibility 0s linear 220ms}
+.chapter.on{opacity:1;visibility:visible;transition:opacity 220ms var(--ease),visibility 0s}
+.chapter .lead{margin-top:20px}
+.chapter.c1{top:46%}
+.chapter .src{margin-top:16px}
+.chapter .plate{margin-top:28px}
+.scene.night .sticky{color:#fff}
+.scene.night .chapter .muted{color:#b7c4da}
+@media (max-width:760px){
+  .scene{height:480vh}
+  .chapter{top:28px;transform:none;width:auto;inset-inline-end:var(--pad)}
+  .chapter.c1{top:28px}
+  .lead{font-size:18px}
+}
+/* no WebGL: the chapters become an ordinary page */
+.no-gl .scene{height:auto}
+.no-gl .sticky{position:static;height:auto;overflow:visible;background:none}
+.no-gl #gl{display:none}
+.no-gl .chapter{position:static;transform:none;width:auto;opacity:1;visibility:visible;padding:var(--section) var(--pad) 0}
+.no-gl .chapter.c4{padding-bottom:var(--section)}
+
+/* ===== Sections ===== */
+.section{padding:var(--section) var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.how .head{grid-column:1 / span 5}
+.how ol{grid-column:7 / span 6;list-style:none;margin:0;padding:0;counter-reset:s}
+.how li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--rule)}
+.how li:last-child{border-bottom:1px solid var(--rule)}
+.how .n{font:700 72px/.8 var(--font-display);color:var(--brand-navy)}
+.how li p{margin-top:8px;color:var(--ink-muted);max-width:52ch}
+@media (max-width:900px){.how .head,.how ol{grid-column:1 / -1}.how ol{margin-top:48px}}
+
+.products .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:32px;align-items:baseline;padding:28px 0}
+.plist li + li{background:linear-gradient(to left,var(--rule) 0 40px,transparent 40px 68px) top right/68px 4px repeat-x}
+.plist .name{font:700 clamp(44px,4.6vw,64px)/.95 var(--font-display)}
+.plist p{color:var(--ink-muted);max-width:52ch}
+.plist a{font-weight:700;white-space:nowrap}
+@media (max-width:760px){.plist li{grid-template-columns:1fr;gap:10px}}
+
+.app .text{grid-column:1 / span 6}
+.app .side{grid-column:8 / span 5;align-self:end}
+.app .side ul{list-style:none;margin:0;padding:0}
+.app .side li{padding:18px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px}
+.app .side li:last-child{border-bottom:1px solid var(--rule)}
+.app .side b{font-weight:700}
+@media (max-width:900px){.app .text,.app .side{grid-column:1 / -1}.app .side{margin-top:48px}}
+
+.biz{background:var(--bg);color:var(--ink)}
+.biz .text{grid-column:1 / span 7}
+.biz .side{grid-column:9 / span 4;align-self:end}
+.biz .side p + p{margin-top:16px}
+@media (max-width:900px){.biz .text,.biz .side{grid-column:1 / -1}.biz .side{margin-top:40px}}
+
+.emergency{background:var(--brand-navy);color:#fff;padding:72px var(--pad);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.emergency p{margin-top:12px;max-width:46ch}
+.emergency a:not(.plate){color:#fff}
+.emergency .plate:focus-visible,.emergency a:focus-visible{outline-color:var(--plate)}
+@media (max-width:760px){.emergency{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+.footer{padding:72px var(--pad) 40px;border-top:1px solid var(--rule)}
+.fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+.fcols h3{font:700 16px/1.4 var(--font-text);margin-bottom:12px}
+.fcols ul{list-style:none;margin:0;padding:0}
+.fcols li{padding:5px 0}
+.fcols a{color:var(--ink);text-decoration:none;font-size:15px}
+.fcols a:hover{text-decoration:underline}
+.fbottom{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-muted)}
+.fbottom a{color:var(--ink-muted)}
+.fbottom .copy{margin-inline-start:auto}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Mobile emergency bar ===== */
+.mbar{display:none}
+@media (max-width:760px){
+  .hdr-plate{display:none}
+  .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 var(--pad) env(safe-area-inset-bottom);background:var(--brand-navy);color:#fff;font:700 16px/1 var(--font-text)}
+  body{padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<header class="site-header" id="hdr">
+  <div class="in">
+    <a class="logo" href="#" aria-label="איתוראן, לדף הבית"><svg class="logo-svg logo-day" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#00306b" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg><svg class="logo-svg logo-night" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#ffffff" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="#products">לרכב שלכם</a>
+      <a href="https://www.ituran.co.il/ituranfront/fleet-management/">לעסקים וציי רכב</a>
+      <a href="https://www.ituran.co.il/ituranfront/customer-service/">שירות</a>
+      <a href="https://www.ituran.co.il/ituranfront/about/">אודות</a>
+    </nav>
+    <a class="hdr-link" href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">האפליקציה</a>
+    <a class="plate sm hdr-plate" href="tel:*325" aria-label="חיוג למוקד איתוראן, כוכבית 325"><bdi>*325</bdi></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="sheet" id="menuBtn">תפריט</button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="תפריט">
+  <div class="top"><span class="logo"><svg class="logo-svg logo-day" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#00306b" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></span><button class="menu-btn" id="closeBtn" style="display:inline-flex">סגירה</button></div>
+  <nav aria-label="ראשי">
+    <a href="#products">לרכב שלכם</a>
+    <a href="https://www.ituran.co.il/ituranfront/fleet-management/">לעסקים וציי רכב</a>
+    <a href="https://www.ituran.co.il/ituranfront/customer-service/">שירות</a>
+    <a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">האפליקציה</a>
+    <a href="https://www.ituran.co.il/ituranfront/about/">אודות</a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="scene" id="scene" aria-label="איתוראן">
+    <div class="sticky">
+      <canvas id="gl" aria-hidden="true"></canvas>
+
+      <div class="chapter c1 on">
+        <h1 class="display">הרכב שלכם בבית</h1>
+        <p class="lead">איתוראן מאתרת רכבים גנובים ומחזירה אותם לבעלים מאז 1995. התקנה אצלכם, מוקד שעונה כל הלילה, ואפליקציה שמראה איפה הרכב.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.ituran.co.il/ituranfront/about/contact-us/">להצטרפות</a>
+          <a class="btn btn-secondary" href="https://www.ituran.co.il/ituranfront/comfort-services-2/%d7%91%d7%93%d7%99%d7%a7%d7%95%d7%aa-%d7%9e%d7%99%d7%92%d7%95%d7%9f-%d7%9e%d7%a8%d7%97%d7%95%d7%a7/">בדיקת מיגון מרחוק</a>
+        </div>
+      </div>
+
+      <div class="chapter c2">
+        <h2 class="h2">בלילה, המוקד ער.</h2>
+        <p class="lead muted">כשהרכב זז בלי אישור, המערכת מזהה את זה ומעבירה למוקד. מישהו מתקשר אליכם, וצוות יוצא לשטח.</p>
+      </div>
+
+      <div class="chapter c3">
+        <h2 class="h2">610 חוליות נתפסו ב-2025.</h2>
+        <p class="lead muted">המעצרים חסכו למשק הישראלי כ-3.3 מיליארד ₪. מאז 1995 איתוראן שומרת על 2.7 מיליון כלי רכב בארץ ובעולם.</p>
+        <p class="small muted src">הנתונים מתוך אתר איתוראן.</p>
+      </div>
+
+      <div class="chapter c4">
+        <h2 class="h2">נגנב לכם רכב?</h2>
+        <p class="lead muted">המוקד עונה 24 שעות ביממה, גם בשבת ובחג.</p>
+        <a class="plate" href="tel:*325" aria-label="חיוג למוקד איתוראן, כוכבית 325"><bdi>*325</bdi></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how grid" aria-labelledby="how-h">
+    <div class="head">
+      <h2 class="h2" id="how-h">ככה זה עובד אצלכם</h2>
+    </div>
+    <ol>
+      <li><span class="n" aria-hidden="true">1</span><div><h3 class="h3">מצטרפים בטלפון או באתר</h3><p>נציג עובר איתכם על המסלול שמתאים לרכב ומתאם מועד להתקנה.</p></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><h3 class="h3">טכנאי מגיע אליכם</h3><p>ההתקנה לוקחת כשעה, בבית או בחניה של העבודה. היחידה מוסתרת בתוך הרכב.</p></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><h3 class="h3">המוקד שומר</h3><p>כל תזוזה חריגה מגיעה למוקד. באפליקציה רואים איפה הרכב, מה מצב המצבר ומתי הייתה בדיקת המיגון האחרונה.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section products" id="products" aria-labelledby="prod-h">
+    <div class="head">
+      <h2 class="h2" id="prod-h">מה אנחנו שומרים</h2>
+      <a href="https://www.ituran.co.il/ituranfront/safety-systems/">כל המוצרים</a>
+    </div>
+    <ol class="plist">
+      <li><h3 class="name">רכב פרטי</h3><p>איתור וסיכול גניבה, מוקד שעונה כל הלילה, ואפליקציה שמראה איפה הרכב עומד.</p><a href="https://www.ituran.co.il/ituranfront/safety-systems/">לפרטים</a></li>
+      <li><h3 class="name">אופנוע</h3><p>יחידה קטנה ועמידה במים, שמתריעה כשמישהו מזיז את האופנוע בזמן שאתם לא שם.</p><a href="https://www.ituran.co.il/ituranfront/safety-systems/">לפרטים</a></li>
+      <li><h3 class="name">קורקינט ואופניים</h3><p>‏Tick Track מוסתר בתוך הכלי ומראה לכם בטלפון איפה הוא נמצא.</p><a href="https://ticktrack.ituran.co.il/">לפרטים</a></li>
+      <li><h3 class="name">ציוד וכלי צמ״ה</h3><p>יחידות איתור לסחורות, גנרטורים וכלים הנדסיים שעומדים לבד באתר בנייה.</p><a href="https://www.ituran.co.il/ituranfront/safety-systems/engineering-equipment/">לפרטים</a></li>
+    </ol>
+  </section>
+
+  <section class="section app grid" aria-labelledby="app-h">
+    <div class="text">
+      <h2 class="h2" id="app-h">הרכב בטלפון, גם כשאתם לא בו</h2>
+      <p class="lead muted" style="margin-top:20px">באפליקציה של איתוראן רואים את מיקום הרכב, מקבלים התראה על תזוזה, ובודקים שהמיגון תקין בלי לנסוע למרכז שירות.</p>
+      <div class="actions">
+        <a class="btn btn-secondary" href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">לפרטים על האפליקציה</a>
+      </div>
+    </div>
+    <div class="side">
+      <ul>
+        <li><b>איפה הרכב עכשיו</b><span class="muted">מיקום על המפה</span></li>
+        <li><b>בדיקת מיגון מרחוק</b><span class="muted">בלי לצאת מהבית</span></li>
+        <li><b>איתוראן FLASH</b><span class="muted">התראה לפני מצלמת מהירות</span></li>
+        <li><b>מצב המצבר</b><span class="muted">לפני שהוא נגמר</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section biz grid navy" aria-labelledby="biz-h">
+    <div class="text">
+      <h2 class="h2" id="biz-h">צי רכב? הכול במערכת אחת.</h2>
+      <p class="lead muted" style="margin-top:20px">מיקום, נסיעות חריגות, דלק, טמפרטורה בקירור ותחזוקה, לכל הרכבים של העסק. עם צוות שמלווה אתכם מההתקנה.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.ituran.co.il/ituranfront/fleet-management/">לפתרונות לציי רכב</a>
+      </div>
+    </div>
+    <div class="side">
+      <p class="muted">כבר לקוחות?</p>
+      <p><a href="https://www.ituran.com/iweb2/">כניסה למערכת ניהול ציי רכב</a></p>
+    </div>
+  </section>
+
+  <section class="emergency" aria-labelledby="em-h">
+    <div>
+      <h2 class="h2" id="em-h">נגנב לכם רכב?</h2>
+      <p>המוקד עונה 24 שעות ביממה. אפשר גם <a href="https://wa.me/972528333325">לכתוב לנו בוואטסאפ</a>.</p>
+    </div>
+    <a class="plate" href="tel:*325" aria-label="חיוג למוקד איתוראן, כוכבית 325"><bdi>*325</bdi></a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="logo" style="margin-bottom:40px"><svg class="logo-svg logo-day" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 231"><circle cx="91.65" cy="7.15" r="5.26" fill="#00a8e1"/><circle cx="121.59" cy="7.67" r="5.25" fill="#00a8e1"/><circle cx="62.72" cy="7.94" r="5.20" fill="#00a8e1"/><circle cx="91.69" cy="30.17" r="9.75" fill="#00a8e1"/><circle cx="121.62" cy="30.19" r="9.75" fill="#00a8e1"/><circle cx="62.76" cy="30.46" r="9.71" fill="#00a8e1"/><circle cx="35.30" cy="30.31" r="5.23" fill="#00a8e1"/><circle cx="148.92" cy="30.32" r="5.24" fill="#00a8e1"/><circle cx="91.89" cy="54.80" r="10.72" fill="#00a8e1"/><circle cx="35.28" cy="54.86" r="10.12" fill="#00a8e1"/><circle cx="148.91" cy="54.88" r="10.12" fill="#00a8e1"/><circle cx="62.76" cy="55.07" r="10.17" fill="#00a8e1"/><circle cx="121.82" cy="54.89" r="10.11" fill="#00a8e1"/><circle cx="10.71" cy="54.87" r="5.24" fill="#00a8e1"/><circle cx="172.76" cy="54.91" r="5.26" fill="#00a8e1"/><circle cx="35.31" cy="78.24" r="10.15" fill="#00a8e1"/><circle cx="91.64" cy="78.30" r="10.75" fill="#00a8e1"/><circle cx="121.56" cy="78.24" r="10.18" fill="#00a8e1"/><circle cx="148.93" cy="78.27" r="10.15" fill="#00a8e1"/><circle cx="62.76" cy="78.55" r="10.20" fill="#00a8e1"/><circle cx="10.82" cy="78.28" r="5.22" fill="#00a8e1"/><circle cx="172.54" cy="78.33" r="5.23" fill="#00a8e1"/><circle cx="91.66" cy="102.16" r="10.71" fill="#00a8e1"/><circle cx="121.58" cy="102.22" r="10.19" fill="#00a8e1"/><circle cx="148.88" cy="102.22" r="10.13" fill="#00a8e1"/><circle cx="62.82" cy="102.46" r="10.16" fill="#00a8e1"/><circle cx="35.33" cy="102.24" r="9.74" fill="#00a8e1"/><circle cx="10.80" cy="102.12" r="5.17" fill="#00a8e1"/><circle cx="172.54" cy="102.17" r="5.30" fill="#00a8e1"/><circle cx="91.63" cy="126.42" r="10.75" fill="#00a8e1"/><circle cx="35.29" cy="126.42" r="10.09" fill="#00a8e1"/><circle cx="62.78" cy="126.35" r="10.14" fill="#00a8e1"/><circle cx="121.60" cy="126.40" r="10.15" fill="#00a8e1"/><circle cx="10.80" cy="125.78" r="5.22" fill="#00a8e1"/><circle cx="91.66" cy="150.48" r="10.75" fill="#00a8e1"/><circle cx="62.77" cy="150.34" r="10.19" fill="#00a8e1"/><circle cx="121.57" cy="150.44" r="10.15" fill="#00a8e1"/><circle cx="35.34" cy="149.86" r="5.26" fill="#00a8e1"/><circle cx="91.62" cy="174.48" r="10.75" fill="#00a8e1"/><circle cx="62.83" cy="174.27" r="9.76" fill="#00a8e1"/><circle cx="121.59" cy="174.45" r="9.71" fill="#00a8e1"/><circle cx="35.34" cy="174.36" r="5.29" fill="#00a8e1"/><circle cx="91.59" cy="197.93" r="9.78" fill="#00a8e1"/><circle cx="121.58" cy="197.96" r="5.22" fill="#00a8e1"/><circle cx="62.76" cy="198.24" r="5.18" fill="#00a8e1"/><circle cx="91.86" cy="221.61" r="5.29" fill="#00a8e1"/><circle cx="148.98" cy="128.28" r="9.08" fill="#7ac92a"/><path fill="#00306b" fill-rule="evenodd" d="M363.67,148.33 363.33,148.83 363.33,164.67 363.67,165.17 396.00,165.33 397.17,166.50 398.50,166.67 399.50,167.33 400.00,169.17 401.17,170.83 401.17,177.67 399.00,179.50 398.17,179.50 397.17,178.83 389.83,178.67 387.33,178.00 379.67,178.17 377.83,178.67 372.50,178.83 370.33,179.83 367.67,180.17 366.00,181.17 364.17,181.50 362.67,182.67 361.17,183.17 359.83,184.17 355.33,188.67 355.00,190.17 353.83,191.67 353.67,193.17 352.33,194.67 352.33,197.83 351.83,199.67 352.00,204.17 351.50,205.50 352.33,207.17 352.33,209.83 353.50,211.17 353.67,212.33 354.83,213.67 355.17,215.33 356.50,217.00 360.83,221.00 362.33,221.50 363.67,222.50 364.83,222.67 366.50,223.83 368.17,224.00 369.83,225.33 373.83,225.50 375.83,226.67 397.00,226.67 399.33,225.50 405.50,225.17 407.67,223.83 410.33,223.83 412.50,222.67 416.00,222.33 418.50,219.67 418.50,166.50 417.17,164.50 417.00,161.67 416.00,160.33 415.50,159.00 414.50,158.00 414.33,156.83 409.83,152.33 408.33,151.83 407.33,150.83 405.83,150.67 404.17,149.33 401.50,149.17 400.50,148.33 399.50,148.00 364.50,148.00Z M369.67,197.50 370.67,196.17 373.17,194.50 374.17,193.33 376.83,193.00 378.83,191.67 392.67,191.67 396.00,193.17 398.83,193.17 401.17,195.67 401.17,208.67 400.33,210.00 399.00,211.00 397.00,211.00 394.83,211.67 393.50,211.67 392.33,212.17 381.50,212.17 379.33,211.17 376.00,210.67 374.83,209.67 373.67,209.17 371.83,207.50 370.83,205.50 369.50,204.33Z M346.33,148.00 326.33,148.00 324.17,149.33 321.67,149.33 320.50,150.50 319.67,150.50 317.83,152.00 316.83,152.33 314.83,154.67 313.83,155.17 312.00,157.50 311.33,159.67 310.33,160.67 310.17,161.83 309.00,163.67 309.00,166.83 308.67,167.67 308.50,223.33 309.33,224.17 325.50,224.17 326.17,223.50 326.17,171.33 327.17,170.17 327.67,168.67 329.67,166.67 332.50,165.33 346.83,165.17 347.17,164.50 347.17,148.67Z M227.83,148.33 227.67,200.17 227.83,201.00 229.17,203.17 229.17,205.33 230.17,206.50 230.50,208.17 231.67,209.50 232.17,211.33 234.33,214.00 234.67,215.17 240.67,221.17 241.83,221.67 242.50,222.33 243.67,222.67 244.83,223.83 246.33,224.00 247.67,225.33 249.00,225.33 250.50,226.67 254.33,226.67 256.33,227.83 265.33,227.83 267.50,226.67 271.17,226.67 272.17,225.67 274.00,225.33 275.17,224.17 276.33,224.00 277.83,222.83 279.67,222.33 284.33,218.17 288.17,213.50 288.50,212.33 291.00,209.17 291.33,207.17 292.50,205.67 292.67,203.50 293.83,201.83 293.67,148.33 293.17,148.00 277.50,148.00 276.67,148.67 276.67,197.33 275.50,198.83 275.33,200.17 274.17,201.83 273.83,203.33 268.83,208.00 267.50,208.17 265.83,209.50 264.17,209.50 262.67,210.33 258.83,210.33 257.50,209.50 255.67,209.50 254.17,208.33 252.67,207.83 247.83,203.17 247.33,201.67 246.33,200.33 246.33,198.50 245.00,196.50 244.67,148.33 241.00,148.00 228.50,148.00Z M141.50,148.00 141.00,148.33 141.00,223.50 141.50,224.17 157.50,224.17 158.33,223.33 158.17,148.67 157.33,148.00Z M446.67,152.00 444.00,154.67 441.67,156.33 440.67,157.33 440.33,158.33 437.67,161.00 437.33,162.00 436.33,163.17 436.17,164.83 435.00,166.33 434.83,167.17 433.67,169.17 433.33,171.67 432.17,173.83 432.33,224.00 432.83,224.33 449.17,224.00 449.50,177.67 450.50,176.17 450.67,174.17 452.33,171.33 453.50,170.33 453.67,169.50 454.50,168.33 456.33,167.67 458.50,165.50 459.33,165.17 461.17,165.00 463.17,164.17 467.67,164.17 468.67,164.83 470.67,165.17 472.17,166.33 473.33,166.67 476.67,169.67 479.50,173.33 481.17,178.33 481.17,223.67 481.67,224.17 497.83,224.17 498.50,223.33 498.33,175.00 497.83,172.67 496.83,170.67 496.83,169.00 495.67,167.17 495.33,165.83 494.50,165.00 494.17,163.67 492.50,160.50 484.33,152.33 482.33,151.67 481.17,150.67 479.67,150.50 478.67,149.33 477.83,149.17 476.17,148.17 474.00,148.00 473.00,147.50 471.17,147.50 470.33,146.83 469.17,146.50 460.83,146.67 459.50,147.50 456.83,148.00 454.83,148.00 453.17,149.17 450.83,149.33 447.67,151.83Z M174.67,119.33 173.67,120.17 173.50,120.67 173.83,125.17 173.50,135.00 173.50,205.67 174.50,207.83 174.50,210.00 176.83,213.67 177.33,215.33 181.00,219.33 183.17,221.00 184.50,221.17 185.83,222.50 187.33,222.67 188.83,223.83 191.67,223.83 192.50,224.17 215.00,224.33 215.67,223.33 215.67,207.50 215.17,206.67 195.83,206.83 194.67,206.50 192.00,204.17 191.50,202.83 191.50,200.33 191.17,198.83 191.33,195.33 191.00,183.50 191.33,182.33 191.17,179.50 191.67,170.33 195.17,166.67 198.33,166.00 203.17,166.17 204.00,165.83 205.00,166.17 213.50,166.33 214.83,165.83 215.50,165.17 215.50,148.33 215.17,148.00 196.17,148.00 194.33,148.17 193.50,148.67 192.33,148.50 191.83,148.00 191.33,146.50 191.17,139.50 191.50,138.00 191.17,136.83 191.33,134.83 191.00,127.00 191.33,120.67 191.00,120.00 190.17,119.33Z"/></svg></div>
+  <div class="fcols">
+    <div><h3>לרכב שלכם</h3><ul>
+      <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/">איתור ומיגון</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort/">האפליקציה</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-flash-comfort/">איתוראן FLASH</a></li>
+      <li><a href="https://ticktrack.ituran.co.il/">קורקינט ואופניים</a></li>
+    </ul></div>
+    <div><h3>לעסקים</h3><ul>
+      <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/">ניהול ציי רכב</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/safety-systems/equipment-and-goods/">ציוד וסחורות</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/fleet-management/our-clients/">לקוחותינו</a></li>
+    </ul></div>
+    <div><h3>שירות</h3><ul>
+      <li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-call-center/">מוקד שירות לקוחות</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/customer-service/customers-service-forms/">מסמכים להורדה</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/about/contact-us/">צור קשר</a></li>
+      <li><a href="tel:03-6533515">‎03-6533515</a></li>
+    </ul></div>
+    <div><h3>כניסות</h3><ul>
+      <li><a href="https://www.ituran.com/iweb2/">ניהול ציי רכב</a></li>
+      <li><a href="https://www.ituran.co.il/app/chooseUser/enforcer">אוכפים</a></li>
+      <li><a href="https://www.ituran.co.il/app/chooseUser/carAgent">סוכני רכב</a></li>
+      <li><a href="https://www.ituran.co.il/app/chooseUser/insurance">ביטוח</a></li>
+    </ul></div>
+    <div><h3>איתוראן</h3><ul>
+      <li><a href="https://www.ituran.co.il/ituranfront/about/">אודות</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/about/wanted/">קריירה</a></li>
+      <li><a href="https://www.ituran.co.il/ituranfront/about/in-the-press/">בתקשורת</a></li>
+      <li><a href="https://www.ituran.com/ituranglobal/" lang="en">Ituran Global</a></li>
+    </ul></div>
+  </div>
+  <div class="fbottom">
+    <a href="https://www.ituran.co.il/ituranfront/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/">הצהרת נגישות</a>
+    <a href="https://www.ituran.co.il/ituranfront/about/privacy-policy/">מדיניות פרטיות</a>
+    <a href="https://www.ituran.co.il/ituranfront/safety-systems/sitemap/">מפת האתר</a>
+    <a href="https://www.facebook.com/ituran.il">פייסבוק</a>
+    <a href="https://www.instagram.com/ituran_il/">אינסטגרם</a>
+    <a href="https://www.youtube.com/user/ituranlive">יוטיוב</a>
+    <a href="https://www.tiktok.com/@ituran_il">טיקטוק</a>
+    <a href="https://www.ituran.co.il/ituranfront/en/" lang="en">English</a>
+    <span class="copy">© 2026 איתוראן איתור ושליטה בע״מ</span>
+  </div>
+</footer>
+
+<div class="mbar" role="region" aria-label="מוקד חירום">
+  <span>נגנב לכם רכב?</span>
+  <a class="plate sm" href="tel:*325" aria-label="חיוג למוקד איתוראן, כוכבית 325"><bdi>*325</bdi></a>
+</div>
+
+<script>
+/* menu */
+(function(){
+  var s=document.getElementById('sheet'),b=document.getElementById('menuBtn'),c=document.getElementById('closeBtn');
+  function set(o){s.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?c:b).focus()}
+  b.addEventListener('click',function(){set(true)});c.addEventListener('click',function(){set(false)});
+  s.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open'))set(false)});
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const root = document.documentElement;
+const sceneEl = document.getElementById('scene');
+const hdr = document.getElementById('hdr');
+const chapters = [...document.querySelectorAll('.chapter')];
+const canvas = document.getElementById('gl');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) { renderer = null; }
+if (!renderer) { root.classList.add('no-gl'); throw new Error('no webgl'); }
+
+const mobile = () => innerWidth <= 760;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const DAY = new THREE.Color('#f3f5f8'), NIGHT = new THREE.Color('#0c2347');
+const bgCol = DAY.clone();
+scene.background = bgCol;
+scene.fog = new THREE.Fog(bgCol, 16, 34);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
+
+/* ---------- lights ---------- */
+const hemi = new THREE.HemisphereLight(0xffffff, 0xdde4ee, 1.1);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(-5, 9, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(mobile() ? 1024 : 2048, mobile() ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 });
+sun.shadow.bias = -0.0004;
+sun.shadow.radius = 4;
+scene.add(sun);
+
+/* ---------- ground ---------- */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.22 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// light pool from the headlights on the road (real light on the road, night only)
+function poolTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grd.addColorStop(0, 'rgba(255,244,214,0.9)'); grd.addColorStop(0.45, 'rgba(255,244,214,0.28)'); grd.addColorStop(1, 'rgba(255,244,214,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.4),
+  new THREE.MeshBasicMaterial({ map: poolTexture(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+pool.rotation.x = -Math.PI / 2;
+pool.position.set(-5.4, 0.005, 0);
+scene.add(pool);
+
+/* ---------- the dot map from the logo, on the floor ---------- */
+// dot centres and radii are traced from the Ituran logo; the green dot (the i) is where the car stands
+const MAP = [[91.7,7.1,5.26],[121.6,7.7,5.25],[62.7,7.9,5.2],[91.7,30.2,9.75],[121.6,30.2,9.75],[62.8,30.5,9.71],[35.3,30.3,5.23],[148.9,30.3,5.24],[91.9,54.8,10.72],[35.3,54.9,10.12],[148.9,54.9,10.12],[62.8,55.1,10.17],[121.8,54.9,10.11],[10.7,54.9,5.24],[172.8,54.9,5.26],[35.3,78.2,10.15],[91.6,78.3,10.75],[121.6,78.2,10.18],[148.9,78.3,10.15],[62.8,78.6,10.2],[10.8,78.3,5.22],[172.5,78.3,5.23],[91.7,102.2,10.71],[121.6,102.2,10.19],[148.9,102.2,10.13],[62.8,102.5,10.16],[35.3,102.2,9.74],[10.8,102.1,5.17],[172.5,102.2,5.3],[91.6,126.4,10.75],[35.3,126.4,10.09],[62.8,126.4,10.14],[121.6,126.4,10.15],[10.8,125.8,5.22],[91.7,150.5,10.75],[62.8,150.3,10.19],[121.6,150.4,10.15],[35.3,149.9,5.26],[91.6,174.5,10.75],[62.8,174.3,9.76],[121.6,174.4,9.71],[35.3,174.4,5.29],[91.6,197.9,9.78],[121.6,198.0,5.22],[62.8,198.2,5.18],[91.9,221.6,5.29]];
+const HOME = [149, 128.3, 9.08], MAP_SCALE = 0.13;
+const dotBlue = new THREE.MeshStandardMaterial({ color: 0x0e2f5c, roughness: 0.6, emissive: 0x00a8e1, emissiveIntensity: 0, transparent: true, opacity: 0, depthWrite: false });
+const dotGreen = new THREE.MeshStandardMaterial({ color: 0x0e2f5c, roughness: 0.6, emissive: 0x7ac92a, emissiveIntensity: 0, transparent: true, opacity: 0, depthWrite: false });
+const mapGroup = new THREE.Group();
+function addDot([x, y, r], mat) {
+  const d = new THREE.Mesh(new THREE.CylinderGeometry(r * MAP_SCALE, r * MAP_SCALE, 0.02, 64), mat);
+  d.position.set((y - HOME[1]) * MAP_SCALE, 0.01, (x - HOME[0]) * MAP_SCALE);
+  d.receiveShadow = true;
+  mapGroup.add(d);
+}
+MAP.forEach(p => addDot(p, dotBlue));
+addDot(HOME, dotGreen);
+scene.add(mapGroup);
+
+/* ---------- car (built from shapes, no manufacturer marks) ---------- */
+const car = new THREE.Group();
+scene.add(car);
+
+const paint = new THREE.MeshPhysicalMaterial({ color: 0x2a4677, metalness: 0.6, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.06 });
+const glass = new THREE.MeshPhysicalMaterial({ color: 0x070b14, metalness: 0.3, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 });
+const trim = new THREE.MeshStandardMaterial({ color: 0x0d1018, roughness: 0.6, metalness: 0.2 });
+const rubber = new THREE.MeshStandardMaterial({ color: 0x111317, roughness: 0.92 });
+const alloy = new THREE.MeshStandardMaterial({ color: 0xa7b0bd, metalness: 1, roughness: 0.28 });
+const headMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3dc, emissiveIntensity: 0.15, roughness: 0.2 });
+const tailMat = new THREE.MeshStandardMaterial({ color: 0x5a0d0a, emissive: 0xff2a1a, emissiveIntensity: 0.1, roughness: 0.3 });
+
+const WHEEL_X = 1.42, WHEEL_R = 0.39, ARCH_R = 0.5, WIDTH = 1.66;
+
+// body: side profile, extruded across the width
+const body = new THREE.Shape();
+body.moveTo(-2.26, 0.30);
+body.lineTo(-2.31, 0.56);
+body.quadraticCurveTo(-2.30, 0.74, -2.12, 0.80);
+body.quadraticCurveTo(-1.5, 0.88, -0.9, 0.93);
+body.lineTo(1.55, 0.98);
+body.quadraticCurveTo(2.15, 0.98, 2.27, 0.86);
+body.quadraticCurveTo(2.34, 0.72, 2.32, 0.52);
+body.lineTo(2.24, 0.30);
+body.lineTo(WHEEL_X + ARCH_R, 0.30);
+body.absarc(WHEEL_X, WHEEL_R, ARCH_R, -0.18, Math.PI + 0.18, false);
+body.lineTo(-WHEEL_X + ARCH_R, 0.30);
+body.absarc(-WHEEL_X, WHEEL_R, ARCH_R, -0.18, Math.PI + 0.18, false);
+body.lineTo(-2.26, 0.30);
+const bodyGeo = new THREE.ExtrudeGeometry(body, { depth: WIDTH, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.06, bevelSegments: 8, curveSegments: 40 });
+bodyGeo.translate(0, 0, -WIDTH / 2);
+// taper: narrower toward the nose, the tail and the shoulders, like a real body in plan view
+const ss = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+function taper(geo, fn) {
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setZ(i, pos.getZ(i) * fn(pos.getX(i), pos.getY(i)));
+  geo.computeVertexNormals();
+}
+taper(bodyGeo, (x, y) => (1 - 0.16 * Math.pow(Math.abs(x) / 2.35, 4)) * (1 - 0.1 * ss(0.55, 1.0, y)));
+const bodyMesh = new THREE.Mesh(bodyGeo, paint);
+bodyMesh.castShadow = true; bodyMesh.receiveShadow = true;
+car.add(bodyMesh);
+
+// greenhouse: one dark glass volume, narrower than the body (floating-roof look)
+const cabin = new THREE.Shape();
+cabin.moveTo(-1.0, 0.9);
+cabin.quadraticCurveTo(-0.45, 1.28, -0.05, 1.43);
+cabin.quadraticCurveTo(0.55, 1.49, 1.15, 1.42);
+cabin.quadraticCurveTo(1.6, 1.22, 1.86, 0.94);
+cabin.lineTo(-1.0, 0.9);
+const CW = 1.5;
+const cabinGeo = new THREE.ExtrudeGeometry(cabin, { depth: CW, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.05, bevelSegments: 6, curveSegments: 32 });
+cabinGeo.translate(0, 0, -CW / 2);
+taper(cabinGeo, (x, y) => (1 - 0.24 * ss(0.95, 1.46, y)) * (1 - 0.12 * Math.pow(Math.abs(x - 0.43) / 1.45, 4)));
+const cabinMesh = new THREE.Mesh(cabinGeo, glass);
+cabinMesh.castShadow = true;
+car.add(cabinMesh);
+
+// lower trim strip along the sills
+const sill = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.08, WIDTH + 0.12), trim);
+sill.position.set(0, 0.32, 0);
+car.add(sill);
+
+// light bars
+const head = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.045, 1.3), headMat);
+head.position.set(-2.32, 0.72, 0);
+car.add(head);
+const tail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.4), tailMat);
+tail.position.set(2.36, 0.8, 0);
+car.add(tail);
+// grille opening
+const grille = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.16, 1.1), trim);
+grille.position.set(-2.34, 0.40, 0);
+car.add(grille);
+
+// wheels
+function wheel() {
+  const g = new THREE.Group();
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(WHEEL_R, WHEEL_R, 0.27, 48), rubber);
+  tire.rotation.x = Math.PI / 2; tire.castShadow = true;
+  g.add(tire);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.28, 40), trim);
+  rim.rotation.x = Math.PI / 2;
+  g.add(rim);
+  for (let i = 0; i < 5; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.25, 0.04), alloy);
+    s.position.z = 0.14; s.rotation.z = (i / 5) * Math.PI * 2;
+    s.position.x = Math.sin(-s.rotation.z) * 0.125; s.position.y = Math.cos(s.rotation.z) * 0.125;
+    g.add(s);
+    const s2 = s.clone(); s2.position.z = -0.14; g.add(s2);
+  }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.3, 24), alloy);
+  hub.rotation.x = Math.PI / 2; g.add(hub);
+  return g;
+}
+for (const x of [-WHEEL_X, WHEEL_X]) for (const z of [-1, 1]) {
+  const w = wheel();
+  w.position.set(x, WHEEL_R, z * 0.8);
+  car.add(w);
+}
+
+// Israeli plate (52 × 11 cm) with *325
+const plateCanvas = document.createElement('canvas');
+plateCanvas.width = 1040; plateCanvas.height = 220;
+const plateTex = new THREE.CanvasTexture(plateCanvas);
+plateTex.colorSpace = THREE.SRGBColorSpace;
+plateTex.anisotropy = 8;
+function drawPlate() {
+  const g = plateCanvas.getContext('2d'), W = 1040, H = 220;
+  g.clearRect(0, 0, W, H);
+  const r = 22;
+  g.fillStyle = '#0b1220';
+  g.beginPath(); g.roundRect(0, 0, W, H, r); g.fill();
+  g.fillStyle = '#ffcc00';
+  g.beginPath(); g.roundRect(8, 8, W - 16, H - 16, r - 6); g.fill();
+  // IL band
+  g.fillStyle = '#1446a0';
+  g.beginPath(); g.roundRect(8, 8, 96, H - 16, [r - 6, 0, 0, r - 6]); g.fill();
+  g.fillStyle = '#ffffff'; g.font = '700 46px "Miriam Libre", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('IL', 56, H - 52);
+  // screws
+  g.strokeStyle = '#0b1220'; g.lineWidth = 4;
+  for (const x of [150, W - 46]) { g.beginPath(); g.arc(x, H / 2, 12, 0, Math.PI * 2); g.stroke(); }
+  g.fillStyle = '#0b1220';
+  g.font = '700 200px Karantina, "Miriam Libre", sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('*325', W / 2 + 40, H / 2 + 14);
+  plateTex.needsUpdate = true;
+}
+drawPlate();
+document.fonts.load('700 200px Karantina').then(drawPlate).catch(() => {});
+document.fonts.ready.then(drawPlate);
+
+const plateMat = new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.45, metalness: 0 });
+function plate(x, rotY) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.11), plateMat);
+  m.position.set(x, 0.5, 0); m.rotation.y = rotY;
+  car.add(m);
+  return m;
+}
+plate(-2.385, -Math.PI / 2);
+plate(2.395, Math.PI / 2);
+
+// headlight beams
+const beams = [];
+for (const z of [-0.55, 0.55]) {
+  const s = new THREE.SpotLight(0xfff1d6, 0, 14, 0.42, 0.7, 1.4);
+  s.position.set(-2.3, 0.72, z);
+  s.target.position.set(-8, 0, z * 1.6);
+  car.add(s); car.add(s.target);
+  beams.push(s);
+}
+
+/* ---------- camera path ---------- */
+// p, azimuth (deg, 180 = straight at the nose), height, distance, night
+const KEYS = [
+  { p: 0.00, az: 146, h: 1.8, d: 12.5, n: 0 },
+  { p: 0.20, az: 126, h: 1.6, d: 12.0, n: 0 },
+  { p: 0.42, az: 60,  h: 1.3, d: 11.5, n: 1 },
+  { p: 0.66, az: 158, h: 0.8, d: 9.5, n: 1 },
+  { p: 0.84, az: 176, h: 0.56, d: 4.4, n: 1 },
+  { p: 1.00, az: 180, h: 0.5, d: 1.25, n: 1 }
+];
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function sample(p) {
+  let i = 0;
+  while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
+  const a = KEYS[i], b = KEYS[i + 1];
+  const t = ease(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))));
+  const L = (k) => a[k] + (b[k] - a[k]) * t;
+  return { az: L('az'), h: L('h'), d: L('d'), n: L('n') };
+}
+const lookFar = new THREE.Vector3(0, 0.62, 0);
+const lookPlate = new THREE.Vector3(-2.385, 0.5, 0);
+const tmp = new THREE.Vector3();
+
+let W = 0, H = 0;
+function resize() {
+  W = sceneEl.querySelector('.sticky').clientWidth; H = sceneEl.querySelector('.sticky').clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+function frameView(focusPlate) {
+  // desktop: push the car to the left so the text owns the right (RTL start)
+  // mobile: push the car down below the text
+  const k = 1 - focusPlate;
+  if (mobile()) {
+    const fh = H * (1 + 0.55 * k);
+    camera.setViewOffset(W, fh, 0, 0, W, H);
+  } else {
+    const fw = W * (1 + 0.36 * k);
+    camera.setViewOffset(fw, H, fw - W, 0, W, H);
+  }
+}
+
+/* ---------- scroll ---------- */
+const RANGES = [[-1, 0.17], [0.24, 0.45], [0.5, 0.72], [0.86, 2]];
+const STOPS = [0, 0.34, 0.6, 1];
+function progress() {
+  const r = sceneEl.getBoundingClientRect();
+  const span = r.height - innerHeight;
+  return Math.min(1, Math.max(0, -r.top / span));
+}
+let target = progress(), cur = target, night = -1;
+
+function apply(p) {
+  const s = sample(p);
+  const az = THREE.MathUtils.degToRad(s.az);
+  const focus = THREE.MathUtils.smoothstep(p, 0.7, 1);
+  tmp.copy(lookFar).lerp(lookPlate, focus);
+  camera.position.set(tmp.x + Math.cos(az) * s.d, s.h, Math.sin(az) * s.d * -1 + tmp.z);
+  camera.lookAt(tmp);
+  frameView(focus);
+
+  // day → night
+  const n = s.n;
+  bgCol.copy(DAY).lerp(NIGHT, n);
+  scene.fog.color.copy(bgCol);
+  hemi.intensity = 1.1 - 0.85 * n;
+  hemi.color.setRGB(1 - 0.6 * n, 1 - 0.45 * n, 1 - 0.1 * n);
+  hemi.groundColor.copy(bgCol);
+  sun.intensity = 2.4 - 2.05 * n;
+  sun.color.setRGB(1 - 0.45 * n, 1 - 0.3 * n, 1);
+  ground.material.opacity = 0.22 - 0.1 * n;
+  const lights = THREE.MathUtils.smoothstep(n, 0.55, 1);
+  headMat.emissiveIntensity = 0.15 + 5 * lights;
+  tailMat.emissiveIntensity = 0.1 + 3.5 * lights;
+  beams.forEach(b => b.intensity = 30 * lights);
+  pool.material.opacity = 0.55 * lights;
+  const mapOn = THREE.MathUtils.smoothstep(n, 0.2, 0.9);
+  dotBlue.opacity = dotGreen.opacity = mapOn;
+  dotBlue.emissiveIntensity = 0.55 * mapOn;
+  dotGreen.emissiveIntensity = 1.1 * mapOn;
+  renderer.toneMappingExposure = 1 + 0.15 * n;
+
+  const isNight = n > 0.5;
+  if (isNight !== night) {
+    night = isNight;
+    sceneEl.classList.toggle('night', isNight);
+    hdr.classList.toggle('navy', isNight && sceneEl.getBoundingClientRect().bottom > 0);
+  }
+  chapters.forEach((c, i) => c.classList.toggle('on', p >= RANGES[i][0] && p <= RANGES[i][1]));
+}
+
+function onScroll() {
+  let p = progress();
+  if (reduced) { // jump between the chapter stills, no interpolation
+    p = STOPS.reduce((best, s) => Math.abs(s - p) < Math.abs(best - p) ? s : best, 0);
+  }
+  target = p;
+  const below = sceneEl.getBoundingClientRect().bottom <= 76;
+  hdr.classList.toggle('navy', night && !below);
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(sceneEl);
+
+function loop() {
+  requestAnimationFrame(loop);
+  if (!visible) return;
+  cur = reduced ? target : cur + (target - cur) * 0.085;
+  if (Math.abs(target - cur) < 0.0002) cur = target;
+  apply(cur);
+  renderer.render(scene, camera);
+}
+onScroll(); cur = target; apply(cur);
+loop();
+</script>
+</body>
+</html>
