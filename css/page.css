@@ -132,3 +132,15 @@
 .ncount{color:#4a5d75;margin:0 0 12px}
 .nempty{padding:24px;text-align:center;color:#4a5d75}
 .posts li[hidden]{display:none}
+
+/* new banners: photo on the left fading into navy, page title on the navy part */
+.ip-hero.has-photo{position:relative;display:block;padding:0;border:0;overflow:hidden;min-height:0;height:clamp(240px,25vw,310px);background:linear-gradient(to left,var(--navy) 0%,var(--navy-2) 100%);color:var(--white)}
+.ip-hero.has-photo .hero-img{position:absolute;top:0;left:0;width:64%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:left center;border-radius:0;background:none;-webkit-mask-image:linear-gradient(to right,#000 52%,transparent 100%);mask-image:linear-gradient(to right,#000 52%,transparent 100%)}
+.ip-hero.has-photo .txt{position:relative;display:flex;flex-direction:column;justify-content:center;width:44%;height:100%;padding:28px 48px}
+.ip-hero.has-photo .h1{color:var(--white);font-size:clamp(30px,3.4vw,46px);line-height:1.15}
+.ip-hero.has-photo .lead{color:rgba(255,255,255,.88)}
+@media (max-width:760px){
+.ip-hero.has-photo{display:flex;flex-direction:column;height:auto;border-radius:20px}
+.ip-hero.has-photo .hero-img{position:static;width:100%;height:auto;aspect-ratio:16/8;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+.ip-hero.has-photo .txt{width:auto;height:auto;padding:0 20px 22px;margin-top:-18px}
+.ip-hero.has-photo .h1{font-size:28px}}

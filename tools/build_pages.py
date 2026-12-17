@@ -303,6 +303,14 @@ def widgets_html(r):
             out.append(f'<a class="side-banner" href="{esc(href)}"><img src="{esc(it["img"])}" alt="{alt}" loading="lazy"></a>')
     return ''.join(out)
 
+# new photo banners (no baked-in navy): the page title sits on the navy part in CSS
+NEW_BANNERS = {
+    '2025/05/Banner-profile-2.jpg': 'assets/banners/about.jpg',
+    '2025/05/Banner-cehila.jpg': 'assets/banners/community.jpg',
+    '2025/06/Banner-cehila.jpg': 'assets/banners/community.jpg',
+    '2025/06/Banner-customers-call-center.jpg': 'assets/banners/customer-service.jpg',
+}
+
 def page(path, r):
     url = BASE + path
     title = r['title'] or r['docTitle']
@@ -317,12 +325,14 @@ def page(path, r):
         elif s['t'] == 'form': body.append(render_form(s, url, i))
     side = side_html(path, r); wid = widgets_html(r)
     aside = f'<aside class="side" aria-label="ניווט משני">{side}{wid}</aside>' if (side or wid) else ''
-    hero_img = f'<img class="hero-img" src="{esc(r["heroBg"])}" alt="" loading="eager">' if r.get('heroBg') else ''
+    bg = r.get('heroBg') or ''
+    photo = next((v for k, v in NEW_BANNERS.items() if bg.endswith(k)), None)
+    hero_img = f'<img class="hero-img" src="{esc(photo or bg)}" alt="" loading="eager">' if bg else ''
     sub = f'<p class="lead">{esc(r["subtitle"])}</p>' if r.get('subtitle') else ''
     main = f'''<main id="main">
   <div class="wrap">{crumbs_html(r)}</div>
   <div class="wrap">
-    <header class="ip-hero{' has-img' if hero_img else ''}">
+    <header class="ip-hero{' has-img' if hero_img else ''}{' has-photo' if photo else ''}">
       <div class="txt"><h1 class="h1">{esc(title)}</h1>{sub}</div>{hero_img}
     </header>
   </div>
