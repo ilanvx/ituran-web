@@ -309,7 +309,41 @@ NEW_BANNERS = {
     '2025/05/Banner-cehila.jpg': 'assets/banners/community.jpg',
     '2025/06/Banner-cehila.jpg': 'assets/banners/community.jpg',
     '2025/06/Banner-customers-call-center.jpg': 'assets/banners/customer-service.jpg',
+    '2025/06/Banner-794-1.jpg': 'assets/banners/csr.jpg',
+    '2025/05/Banner-action-1.jpg': 'assets/banners/field-action.jpg',
+    '2025/05/Banner-news-1.jpg': 'assets/banners/press.jpg',
+    '2025/12/3251_HR_Wanted_WebSite-Banner_HighRes.jpg': 'assets/banners/careers.jpg',
+    '2025/06/Banner-איתוראן-בעולם2-1.jpg': 'assets/banners/world.jpg',
+    '2025/06/Banner-big-call-center.jpg': 'assets/banners/big.jpg',
+    '2025/07/1672_NEW_APP_Banner_1200x240_FINAL.jpg': 'assets/banners/app.jpg',
+    '2025/06/Banner-flash.jpg': 'assets/banners/flash.jpg',
+    '2025/06/banner-shirut.jpg': 'assets/banners/services.jpg',
+    '2025/06/Banner-796-1.jpg': 'assets/banners/sos.jpg',
+    '2025/06/Banner-796.jpg': 'assets/banners/sos.jpg',
+    '2025/06/2922_Online-Fleet-App_Web-Banner.png': 'assets/banners/fleet-app.jpg',
+    '2025/06/Banner-diagonsic1.jpg': 'assets/banners/diagnostics.jpg',
+    '2025/06/Banner-Nesiot.jpg': 'assets/banners/trips.jpg',
+    '2025/06/banner-gps.jpg': 'assets/banners/fleet-gps.jpg',
+    '2025/06/163_iCARE-New-Web-Banner-Image_72dpi.jpg': 'assets/banners/icare.jpg',
+    '2025/06/Banner-main.jpg': 'assets/banners/fleet-online.jpg',
+    '2025/06/Banner-bitachon.jpg': 'assets/banners/lanes.jpg',
+    '2025/06/Banner-logistics.jpg': 'assets/banners/logistics.jpg',
+    '2025/12/3112_FLEEP-APP_520x310.png': 'assets/banners/fleet.jpg',
+    '2025/06/Banner-saftey1.jpg': 'assets/banners/safety.jpg',
+    '2025/06/Banner-start-2.jpg': 'assets/banners/immobilizer.jpg',
+    '2025/06/Banner-temp2.jpg': 'assets/banners/temperature.jpg',
+    '2025/06/Banner-789.jpg': 'assets/banners/car-theft.jpg',
+    '2025/06/Banner-791.jpg': 'assets/banners/heavy-equipment.jpg',
+    '2025/06/Banner-790-1.jpg': 'assets/banners/equipment.jpg',
+    '2025/06/Banner-hidden-emergency-button1.jpg': 'assets/banners/panic-button.jpg',
+    '2025/06/2632_ITURAN-MOTO_Banner-4-Ituran-Website-1200x240-1.jpg': 'assets/banners/moto.jpg',
+    '2025/06/941_Web-Personal-Protection-Banner.jpg': 'assets/banners/keeper.jpg',
+    '2025/06/Banner-migun-1-1.jpg': 'assets/banners/protection.jpg',
+    '2025/06/Banner-795.jpg': 'assets/banners/documents.jpg',
+    '2025/06/Banner-operational-call-center.jpg': 'assets/banners/control-room.jpg',
 }
+# a page that shares its old banner with an unrelated page gets its own photo
+PAGE_BANNERS = {'about/privacy-policy/': 'assets/banners/privacy.jpg'}
 
 def page(path, r):
     url = BASE + path
@@ -326,7 +360,7 @@ def page(path, r):
     side = side_html(path, r); wid = widgets_html(r)
     aside = f'<aside class="side" aria-label="ניווט משני">{side}{wid}</aside>' if (side or wid) else ''
     bg = r.get('heroBg') or ''
-    photo = next((v for k, v in NEW_BANNERS.items() if bg.endswith(k)), None)
+    photo = PAGE_BANNERS.get(path) or next((v for k, v in NEW_BANNERS.items() if bg.endswith(k)), None)
     hero_img = f'<img class="hero-img" src="{esc(photo or bg)}" alt="" loading="eager">' if bg else ''
     sub = f'<p class="lead">{esc(r["subtitle"])}</p>' if r.get('subtitle') else ''
     main = f'''<main id="main">
